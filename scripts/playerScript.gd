@@ -39,7 +39,9 @@ func movement(delta):
 	if not is_on_floor():
 		velocity += get_gravity()*delta*4
 	var direction = Input.get_vector("left", "right", "up", "down")
-	velocity = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
+	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
+	velocity.x = move_toward(velocity.x,dir.x*delta*(speed*10), 5)
+	velocity.z = move_toward(velocity.z,dir.z*delta*(speed*10), 5)
 
 func jump():
 	if not is_on_floor(): return
