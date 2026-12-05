@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dey5qt84lq6ru"]
+
+[ext_resource type="Script" uid="uid://2leevn1l687q" path="res://scripts/ghostScript.gd" id="1_0rvn4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p7o00"]
+
+[node name="Ghost" type="CharacterBody3D" unique_id=1952914327]
+collision_layer = 0
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+safe_margin = 0.1
+script = ExtResource("1_0rvn4")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1140328465]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2124551791]
+shape = SubResource("CapsuleShape3D_sar82")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1792210327]
+mesh = SubResource("CapsuleMesh_p7o00")
+
+[node name="JumpBuffer" type="Timer" parent="." unique_id=1500938339]
+wait_time = 0.07
+one_shot = true
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
