@@ -12,14 +12,8 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 safe_margin = 0.1
 script = ExtResource("1_3vyb7")
-speed = 50.0
+speed = 60.0
 jump_velocity = 15.0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2124551791]
-shape = SubResource("CapsuleShape3D_sar82")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1792210327]
-mesh = SubResource("CapsuleMesh_p7o00")
 
 [node name="AbilityTimer" type="Timer" parent="." unique_id=91080971]
 
@@ -32,8 +26,18 @@ wait_time = 0.07
 one_shot = true
 
 [node name="SprintTime" type="Timer" parent="." unique_id=804402133]
-wait_time = 2.0
+wait_time = 1.5
 one_shot = true
+
+[node name="SprintPeriod" type="Timer" parent="." unique_id=1236352351]
+wait_time = 0.15
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2124551791]
+shape = SubResource("CapsuleShape3D_sar82")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1792210327]
+mesh = SubResource("CapsuleMesh_p7o00")
 
 [node name="Head" type="Node3D" parent="." unique_id=512976613]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -46,5 +50,5 @@ spring_length = 3.2
 transform = Transform3D(1.0000001, 0, -5.960465e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0, 0, 0)
 fov = 80.0
 
-[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="timeout" from="SprintTime" to="." method="_on_sprint_time_timeout"]
+[connection signal="timeout" from="SprintPeriod" to="." method="_on_sprint_period_timeout"]
