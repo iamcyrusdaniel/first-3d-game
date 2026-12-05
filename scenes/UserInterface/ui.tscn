@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cb3dg5au03cuo"]
+
+[ext_resource type="Script" uid="uid://dqv0uhnji3pus" path="res://scripts/UserInterface/ui.gd" id="1_4xap3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
+bg_color = Color(0, 0, 0, 0.25490198)
+expand_margin_left = 8.0
+expand_margin_right = 8.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_pj23d"]
+font_size = 37
+
+[node name="UI" type="Control" unique_id=1766121686]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4xap3")
+
+[node name="Announcement" type="PanelContainer" parent="." unique_id=1020686041]
+visible = false
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
+
+[node name="Label" type="Label" parent="Announcement" unique_id=42863622]
+layout_mode = 2
+size_flags_vertical = 1
+text = "3"
+label_settings = SubResource("LabelSettings_pj23d")
+horizontal_alignment = 1
+vertical_alignment = 1
