@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://ctxnm1j4iwp46"]
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_g7g4h"]
+[ext_resource type="PackedScene" uid="uid://dey5qt84lq6ru" path="res://scenes/Ghost.tscn" id="2_7ddre"]
 [ext_resource type="Script" uid="uid://dprdi0qlgttp1" path="res://scripts/floor_panel_manager.gd" id="2_j8ivh"]
-[ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="3_nd71p"]
+[ext_resource type="PackedScene" uid="uid://b2n1gge5pb7nl" path="res://scenes/floorPanel.tscn" id="3_nd71p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g7g4h"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,6 +28,9 @@ shadow_enabled = true
 
 [node name="Player" parent="." unique_id=806077150 instance=ExtResource("1_g7g4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50555193, 0.84092546, 0.4994011)
+
+[node name="Shadow" parent="." unique_id=1952914327 node_paths=PackedStringArray("target") instance=ExtResource("2_7ddre")]
+target = NodePath("../Player")
 
 [node name="FloorPanelManager" type="Node3D" parent="." unique_id=673429953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
