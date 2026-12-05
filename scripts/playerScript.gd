@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 @onready var head = $Head
+@onready var spring_arm = $Head/SpringArm3D
 @onready var camera = $Head/SpringArm3D/Camera3D
 
 @onready var coyote_timer = $CoyoteTimer
@@ -26,7 +27,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		head.rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotation.x = clamp(head.rotation.x-event.relative.y * mouse_sensitivity, deg_to_rad(-89.0), deg_to_rad(89.0))
+		spring_arm.rotation.x = clamp(spring_arm.rotation.x-event.relative.y * mouse_sensitivity, deg_to_rad(-89.0), deg_to_rad(89.0))
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("escape"):
@@ -68,6 +69,7 @@ func movement(delta):
 	else:
 		if sprint_period.is_stopped() and speed != init_speed:
 			sprint_period.start()
+		sprint_time.stop()
 
 func jump():
 	velocity.y = jump_velocity
@@ -76,7 +78,7 @@ func jump():
 	coyote_timer.stop()
 
 func _on_sprint_time_timeout() -> void:
-	speed = 100
+	speed = 65
 func _on_sprint_period_timeout() -> void:
 	speed = init_speed
 
