@@ -31,19 +31,12 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	print(jump_buffer_timer.is_stopped())
 	if Input.is_action_just_pressed("jump"):
-	if global_position.y < -10:
-		global_position.y = 100
-		die()
-	if was_on_floor and not is_on_floor() and velocity.y >= 0:
-		coyote_timer.start()
-	was_on_floor = is_on_floor()
-	
-	movement(delta)
-	
-	if Input.is_action_pressed("jump"):
 		jump_buffer_timer.start()
 	if coyote_time_active and not jump_buffer_timer.is_stopped():
 		jump()
+	if global_position.y < -10:
+		global_position.y = 100
+		die()
 	
 	if speed > init_speed:
 		camera.fov = move_toward(camera.fov, 100, 3)
@@ -84,6 +77,6 @@ func _on_coyote_timer_timeout() -> void:
 
 func _on_sprint_time_timeout() -> void:
 	speed = 100
-
-func die():
+	
+func die() -> void:
 	pass
