@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ctxnm1j4iwp46"]
 
+[ext_resource type="PackedScene" uid="uid://cb3dg5au03cuo" path="res://scenes/UserInterface/ui.tscn" id="1_7ddre"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_g7g4h"]
 [ext_resource type="Script" uid="uid://dprdi0qlgttp1" path="res://scripts/floor_panel_manager.gd" id="2_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="3_nd71p"]
@@ -25,6 +26,10 @@ environment = SubResource("Environment_nd71p")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 50, 0)
 shadow_enabled = true
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303653192]
+
+[node name="UI" parent="CanvasLayer" unique_id=1766121686 instance=ExtResource("1_7ddre")]
+
 [node name="Player" parent="." unique_id=806077150 instance=ExtResource("1_g7g4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50555193, 0.84092546, 0.4994011)
 
@@ -33,7 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
 script = ExtResource("2_j8ivh")
 
 [node name="Timer" type="Timer" parent="FloorPanelManager" unique_id=1440882106]
-wait_time = 3.0
+wait_time = 7.0
 autostart = true
 
 [node name="FloorPanels" type="Node3D" parent="FloorPanelManager" unique_id=1214461428]

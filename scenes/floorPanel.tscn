@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0gum5oyg7ol7"]
 
-[ext_resource type="Script" uid="uid://bnv68bvv56b80" path="res://scenes/floor_panel.gd" id="1_3smg6"]
+[ext_resource type="Script" uid="uid://bnv68bvv56b80" path="res://scripts/floor_panel.gd" id="1_3smg6"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sar82"]
 
@@ -18,9 +18,11 @@ mesh = SubResource("PlaneMesh_sar82")
 script = ExtResource("1_3smg6")
 
 [node name="DropTimer" type="Timer" parent="." unique_id=193587392]
+wait_time = 2.0
 one_shot = true
 
 [node name="ReturnTimer" type="Timer" parent="." unique_id=601955238]
+wait_time = 2.5
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1892409913]
 
