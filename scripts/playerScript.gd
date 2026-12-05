@@ -1,10 +1,11 @@
 extends CharacterBody3D
 
 @onready var head = $Head
-@onready var camera = $Head/Camera3D
+@onready var camera = $Head/SpringArm3D/Camera3D
 
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $CoyoteTimer
+@onready var sprint_time = $SprintTime
 
 @export_range(0,100, 1) var speed:float = 0.0
 @export_range(0,100, 1) var jump_velocity:float = 0.0
@@ -13,7 +14,10 @@ var coyote_time_active := false
 
 var mouse_sensitivity := 0.002
 
+var init_speed := 0.0
+
 func _ready() -> void:
+	init_speed = speed
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("Player Initialized")
 
@@ -25,13 +29,16 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _process(delta: float) -> void:
+	print(jump_buffer_timer.is_stopped())
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer.start()
-	
 	if coyote_time_active and not jump_buffer_timer.is_stopped():
-		print(coyote_time_active)
-		print(jump_buffer_timer.time_left > 0)
 		jump()
+	
+	if speed > init_speed:
+		camera.fov = move_toward(camera.fov, 100, 3)
+	else:
+		camera.fov = move_toward(camera.fov, 80, 3)
 	
 	movement(delta)
 	move_and_slide()
@@ -49,6 +56,11 @@ func movement(delta):
 	var target_speed = speed*10
 	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, 0.8)
 	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, 0.8)
+	if Vector3(velocity.x, 0.0, velocity.y) != Vector3.ZERO:
+		if sprint_time.is_stopped() and speed == init_speed:
+			sprint_time.start()
+	else:
+		speed = init_speed
 
 func jump():
 	velocity.y = jump_velocity
@@ -59,3 +71,6 @@ func jump():
 
 func _on_coyote_timer_timeout() -> void:
 	coyote_time_active = false
+
+func _on_sprint_time_timeout() -> void:
+	speed = 100

@@ -32,9 +32,6 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=806077150 instance=ExtResource("1_g7g4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50555193, 0.84092546, 0.4994011)
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1688866010]
-transform = Transform3D(1, 0, 0, 0, 0.99999076, 0.0043092966, 0, -0.0043092966, 0.99999076, 0.5388285, -1.1231363, 3.2150922)
-
 [node name="FloorPanelManager" type="Node3D" parent="." unique_id=673429953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
 script = ExtResource("2_j8ivh")
