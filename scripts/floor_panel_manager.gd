@@ -1,7 +1,7 @@
 extends Node3D
 
 @onready var floorPanels = $FloorPanels.get_children()
-var tileCount = 5
+var tileCount = 80
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,12 +15,8 @@ func _process(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	var chosenTiles = []
 	var targets = []
-	var tempFloorPanels = floorPanels
-	for index in range(tileCount):
-		var chosenTile = tempFloorPanels.pick_random()
-		if !chosenTile: return
-		tempFloorPanels.pop_at(chosenTile.get_index())
-		targets.append(chosenTile)
+	var tempFloorPanels = floorPanels.duplicate()
+	tempFloorPanels.shuffle()
+	targets = tempFloorPanels.slice(0, tileCount)
 	for floorPanel in targets:
-		continue
 		floorPanel.destroy()
