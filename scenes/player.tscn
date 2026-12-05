@@ -21,6 +21,8 @@ shape = SubResource("CapsuleShape3D_sar82")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1792210327]
 mesh = SubResource("CapsuleMesh_p7o00")
 
+[node name="AbilityTimer" type="Timer" parent="." unique_id=91080971]
+
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=2114462478]
 wait_time = 0.1
 one_shot = true

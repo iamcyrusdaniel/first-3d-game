@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_g7g4h"]
 [ext_resource type="Script" uid="uid://dprdi0qlgttp1" path="res://scripts/floor_panel_manager.gd" id="2_j8ivh"]
+[ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="3_nd71p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g7g4h"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,11 +15,6 @@ sky_material = SubResource("ProceduralSkyMaterial_g7g4h")
 background_mode = 2
 sky = SubResource("Sky_j8ivh")
 glow_enabled = true
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_sar82"]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_g7g4h"]
-data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
 
 [node name="TestScene" type="Node3D" unique_id=959511378]
 
@@ -37,1109 +33,309 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
 script = ExtResource("2_j8ivh")
 
 [node name="Timer" type="Timer" parent="FloorPanelManager" unique_id=1440882106]
-wait_time = 5.0
+wait_time = 3.0
 autostart = true
 
 [node name="FloorPanels" type="Node3D" parent="FloorPanelManager" unique_id=1214461428]
 
-[node name="Floor" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=560946055]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor" parent="FloorPanelManager/FloorPanels" unique_id=1269915749 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor" unique_id=2058763645]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor2" parent="FloorPanelManager/FloorPanels" unique_id=1645542248 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor/StaticBody3D" unique_id=1289587366]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor7" parent="FloorPanelManager/FloorPanels" unique_id=247241066 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 8)
 
-[node name="Floor2" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1081826914]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor8" parent="FloorPanelManager/FloorPanels" unique_id=152969121 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 10)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor2" unique_id=1752166677]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor9" parent="FloorPanelManager/FloorPanels" unique_id=715371777 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor2/StaticBody3D" unique_id=1807765136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor10" parent="FloorPanelManager/FloorPanels" unique_id=397714185 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 6)
 
-[node name="Floor3" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=554215937]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052632, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor11" parent="FloorPanelManager/FloorPanels" unique_id=944487471 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor3" unique_id=175770017]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor12" parent="FloorPanelManager/FloorPanels" unique_id=2080325043 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor3/StaticBody3D" unique_id=267981526]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor13" parent="FloorPanelManager/FloorPanels" unique_id=632580899 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 4)
 
-[node name="Floor4" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=929096027]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052632, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor17" parent="FloorPanelManager/FloorPanels" unique_id=1293864475 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor4" unique_id=963931123]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor18" parent="FloorPanelManager/FloorPanels" unique_id=1414815311 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor4/StaticBody3D" unique_id=59013206]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor19" parent="FloorPanelManager/FloorPanels" unique_id=904563793 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 2)
 
-[node name="Floor5" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=158086201]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105265, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor20" parent="FloorPanelManager/FloorPanels" unique_id=378558695 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor5" unique_id=556179268]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor14" parent="FloorPanelManager/FloorPanels" unique_id=1038836974 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor5/StaticBody3D" unique_id=995389698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor15" parent="FloorPanelManager/FloorPanels" unique_id=398517865 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 4)
 
-[node name="Floor6" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1308848017]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105265, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor16" parent="FloorPanelManager/FloorPanels" unique_id=1940802904 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor6" unique_id=478503202]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor3" parent="FloorPanelManager/FloorPanels" unique_id=830258020 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor6/StaticBody3D" unique_id=1921128074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor4" parent="FloorPanelManager/FloorPanels" unique_id=885100140 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 8)
 
-[node name="Floor7" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1176168325]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor5" parent="FloorPanelManager/FloorPanels" unique_id=18481094 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor7" unique_id=5567322]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor6" parent="FloorPanelManager/FloorPanels" unique_id=749024210 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor7/StaticBody3D" unique_id=1721203569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor21" parent="FloorPanelManager/FloorPanels" unique_id=486494878 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 6)
 
-[node name="Floor8" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1066305536]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor22" parent="FloorPanelManager/FloorPanels" unique_id=14875771 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 10)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor8" unique_id=627220040]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor23" parent="FloorPanelManager/FloorPanels" unique_id=1388039616 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor8/StaticBody3D" unique_id=670958943]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor25" parent="FloorPanelManager/FloorPanels" unique_id=1889172737 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 2)
 
-[node name="Floor9" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1868757974]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105265, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor24" parent="FloorPanelManager/FloorPanels" unique_id=1148186106 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor9" unique_id=1334729217]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor26" parent="FloorPanelManager/FloorPanels" unique_id=7185963 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor9/StaticBody3D" unique_id=953386271]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor27" parent="FloorPanelManager/FloorPanels" unique_id=373294911 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 10)
 
-[node name="Floor10" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1708458203]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105265, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor28" parent="FloorPanelManager/FloorPanels" unique_id=1120032776 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor10" unique_id=1033734589]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor29" parent="FloorPanelManager/FloorPanels" unique_id=1484592288 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor10/StaticBody3D" unique_id=1612504866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor30" parent="FloorPanelManager/FloorPanels" unique_id=890995962 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 4)
 
-[node name="Floor11" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=44813699]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor31" parent="FloorPanelManager/FloorPanels" unique_id=1555239867 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor11" unique_id=1407772733]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor32" parent="FloorPanelManager/FloorPanels" unique_id=931668712 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor11/StaticBody3D" unique_id=1384166393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor33" parent="FloorPanelManager/FloorPanels" unique_id=125348714 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 6)
 
-[node name="Floor12" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1481697102]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor34" parent="FloorPanelManager/FloorPanels" unique_id=1538465113 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor12" unique_id=1562309276]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor35" parent="FloorPanelManager/FloorPanels" unique_id=1635186986 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor12/StaticBody3D" unique_id=356964134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor36" parent="FloorPanelManager/FloorPanels" unique_id=2062146609 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 2)
 
-[node name="Floor13" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=740742449]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor37" parent="FloorPanelManager/FloorPanels" unique_id=113295027 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor13" unique_id=1841381268]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor38" parent="FloorPanelManager/FloorPanels" unique_id=2006546318 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor13/StaticBody3D" unique_id=89111077]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor39" parent="FloorPanelManager/FloorPanels" unique_id=1696082756 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 6)
 
-[node name="Floor14" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=672579555]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor40" parent="FloorPanelManager/FloorPanels" unique_id=1628320574 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor14" unique_id=1970494320]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor41" parent="FloorPanelManager/FloorPanels" unique_id=1731132027 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor14/StaticBody3D" unique_id=623363001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor42" parent="FloorPanelManager/FloorPanels" unique_id=1825311547 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 10)
 
-[node name="Floor17" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=269064745]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor43" parent="FloorPanelManager/FloorPanels" unique_id=1636425656 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor17" unique_id=1105215049]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor44" parent="FloorPanelManager/FloorPanels" unique_id=1401893773 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor17/StaticBody3D" unique_id=1013164706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor45" parent="FloorPanelManager/FloorPanels" unique_id=210174656 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 10)
 
-[node name="Floor18" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1507084643]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052632, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor46" parent="FloorPanelManager/FloorPanels" unique_id=1471231689 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor18" unique_id=1382755429]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor47" parent="FloorPanelManager/FloorPanels" unique_id=56486450 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor18/StaticBody3D" unique_id=427785156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor48" parent="FloorPanelManager/FloorPanels" unique_id=1802188815 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 4)
 
-[node name="Floor19" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1683101010]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105265, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor49" parent="FloorPanelManager/FloorPanels" unique_id=594541003 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor19" unique_id=2022719636]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor50" parent="FloorPanelManager/FloorPanels" unique_id=1519085270 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor19/StaticBody3D" unique_id=1876681663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor51" parent="FloorPanelManager/FloorPanels" unique_id=264514956 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -2)
 
-[node name="Floor20" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1413827557]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor52" parent="FloorPanelManager/FloorPanels" unique_id=153176248 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor20" unique_id=1224419268]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor53" parent="FloorPanelManager/FloorPanels" unique_id=1598475460 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor20/StaticBody3D" unique_id=1401827715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor54" parent="FloorPanelManager/FloorPanels" unique_id=29110865 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 0)
 
-[node name="Floor21" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=466680736]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor55" parent="FloorPanelManager/FloorPanels" unique_id=18391406 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor21" unique_id=370748136]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor56" parent="FloorPanelManager/FloorPanels" unique_id=1408929000 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor21/StaticBody3D" unique_id=1214609811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor57" parent="FloorPanelManager/FloorPanels" unique_id=29919979 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -6)
 
-[node name="Floor22" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1974358977]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor58" parent="FloorPanelManager/FloorPanels" unique_id=1327097936 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor22" unique_id=1417312556]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor59" parent="FloorPanelManager/FloorPanels" unique_id=1747142713 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor22/StaticBody3D" unique_id=1066741616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor60" parent="FloorPanelManager/FloorPanels" unique_id=1594273275 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -8)
 
-[node name="Floor23" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=271218646]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, -4.2105274)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor61" parent="FloorPanelManager/FloorPanels" unique_id=934120654 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor23" unique_id=893198861]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor62" parent="FloorPanelManager/FloorPanels" unique_id=781873851 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor23/StaticBody3D" unique_id=1823867485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor63" parent="FloorPanelManager/FloorPanels" unique_id=1922214847 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -8)
 
-[node name="Floor24" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1210010421]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, -2.1052642)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor64" parent="FloorPanelManager/FloorPanels" unique_id=1100002138 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor24" unique_id=173707235]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor65" parent="FloorPanelManager/FloorPanels" unique_id=1242958402 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor24/StaticBody3D" unique_id=2044648327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor66" parent="FloorPanelManager/FloorPanels" unique_id=387324877 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -4)
 
-[node name="Floor25" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=658850261]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, -9.536743e-07)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor67" parent="FloorPanelManager/FloorPanels" unique_id=1309473658 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor25" unique_id=628126748]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor68" parent="FloorPanelManager/FloorPanels" unique_id=1900905599 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor25/StaticBody3D" unique_id=954175266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor69" parent="FloorPanelManager/FloorPanels" unique_id=15664471 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -2)
 
-[node name="Floor15" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1399641924]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052637, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor70" parent="FloorPanelManager/FloorPanels" unique_id=2009939734 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor15" unique_id=1556962879]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor71" parent="FloorPanelManager/FloorPanels" unique_id=608665705 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor15/StaticBody3D" unique_id=1384908173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor72" parent="FloorPanelManager/FloorPanels" unique_id=1309233821 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 0)
 
-[node name="Floor16" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=700402398]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052637, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor73" parent="FloorPanelManager/FloorPanels" unique_id=458632870 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor16" unique_id=1826764603]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor74" parent="FloorPanelManager/FloorPanels" unique_id=712091802 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor16/StaticBody3D" unique_id=1855086111]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor75" parent="FloorPanelManager/FloorPanels" unique_id=551837660 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -2)
 
-[node name="Floor26" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=819498153]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor76" parent="FloorPanelManager/FloorPanels" unique_id=1998080194 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor26" unique_id=461587617]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor77" parent="FloorPanelManager/FloorPanels" unique_id=1479832179 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor26/StaticBody3D" unique_id=151098672]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor78" parent="FloorPanelManager/FloorPanels" unique_id=963076039 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -2)
 
-[node name="Floor27" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1606468952]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor79" parent="FloorPanelManager/FloorPanels" unique_id=635069703 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor27" unique_id=258386611]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor80" parent="FloorPanelManager/FloorPanels" unique_id=1914956020 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor27/StaticBody3D" unique_id=1017341665]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor81" parent="FloorPanelManager/FloorPanels" unique_id=1618701416 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -4)
 
-[node name="Floor28" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1461836164]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421053, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor82" parent="FloorPanelManager/FloorPanels" unique_id=195206194 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -6)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor28" unique_id=281392800]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor83" parent="FloorPanelManager/FloorPanels" unique_id=174670897 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor28/StaticBody3D" unique_id=236085653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor84" parent="FloorPanelManager/FloorPanels" unique_id=1962527197 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -6)
 
-[node name="Floor29" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1213919221]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421053, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor85" parent="FloorPanelManager/FloorPanels" unique_id=303713912 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor29" unique_id=756717640]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor86" parent="FloorPanelManager/FloorPanels" unique_id=1865783384 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor29/StaticBody3D" unique_id=324792902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor87" parent="FloorPanelManager/FloorPanels" unique_id=2136053825 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -8)
 
-[node name="Floor30" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1925264730]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor88" parent="FloorPanelManager/FloorPanels" unique_id=1391580585 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -8)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor30" unique_id=1843649488]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor89" parent="FloorPanelManager/FloorPanels" unique_id=53599721 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor30/StaticBody3D" unique_id=1320600329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor90" parent="FloorPanelManager/FloorPanels" unique_id=112649018 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -6)
 
-[node name="Floor31" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1425218682]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor91" parent="FloorPanelManager/FloorPanels" unique_id=1827249739 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor31" unique_id=799179910]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor92" parent="FloorPanelManager/FloorPanels" unique_id=99232868 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor31/StaticBody3D" unique_id=1274246681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor93" parent="FloorPanelManager/FloorPanels" unique_id=594846064 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -2)
 
-[node name="Floor32" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1314799615]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, -2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor94" parent="FloorPanelManager/FloorPanels" unique_id=1771917780 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor32" unique_id=2138134601]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor95" parent="FloorPanelManager/FloorPanels" unique_id=986527228 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor32/StaticBody3D" unique_id=1746002774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor96" parent="FloorPanelManager/FloorPanels" unique_id=647925708 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -4)
 
-[node name="Floor33" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1034767838]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, 0)
-mesh = SubResource("PlaneMesh_sar82")
+[node name="Floor97" parent="FloorPanelManager/FloorPanels" unique_id=1223759913 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor33" unique_id=710722698]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="Floor98" parent="FloorPanelManager/FloorPanels" unique_id=788319467 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor33/StaticBody3D" unique_id=824923576]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor99" parent="FloorPanelManager/FloorPanels" unique_id=1883534838 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -8)
 
-[node name="Floor34" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1923153148]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor34" unique_id=975554717]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor34/StaticBody3D" unique_id=192567877]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor35" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=794823600]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor35" unique_id=1242167781]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor35/StaticBody3D" unique_id=1423122671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor36" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=349892944]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor36" unique_id=1995382861]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor36/StaticBody3D" unique_id=1505007461]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor37" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=561441452]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor37" unique_id=1654853379]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor37/StaticBody3D" unique_id=30536619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor38" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=402786715]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor38" unique_id=2091173539]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor38/StaticBody3D" unique_id=995500765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor39" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=328780914]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor39" unique_id=330955844]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor39/StaticBody3D" unique_id=196996426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor40" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1970801584]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor40" unique_id=698423646]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor40/StaticBody3D" unique_id=763612844]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor41" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=795514161]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421053, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor41" unique_id=1313027639]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor41/StaticBody3D" unique_id=951339124]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor42" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=397996986]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor42" unique_id=875217413]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor42/StaticBody3D" unique_id=1627571950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor43" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1903393530]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor43" unique_id=949548838]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor43/StaticBody3D" unique_id=742216227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor44" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1482102922]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, -8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor44" unique_id=1294846214]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor44/StaticBody3D" unique_id=980049785]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor45" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=894021283]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor45" unique_id=1347114224]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor45/StaticBody3D" unique_id=1656794174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor46" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=161626971]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, -4.2105274)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor46" unique_id=10815905]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor46/StaticBody3D" unique_id=1301429937]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor47" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=2091125164]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, -2.1052642)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor47" unique_id=1965347211]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor47/StaticBody3D" unique_id=540834434]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor48" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=349658531]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, -9.536743e-07)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor48" unique_id=577732573]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor48/StaticBody3D" unique_id=1598594725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor49" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1383857264]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421052, -1, -6.31579)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor49" unique_id=1907146806]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor49/StaticBody3D" unique_id=1612484911]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor50" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=91125311]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421052, -1, -4.2105265)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor50" unique_id=254881732]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor50/StaticBody3D" unique_id=932296776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor51" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=206891113]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor51" unique_id=1472977932]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor51/StaticBody3D" unique_id=1910638679]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor52" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1561270789]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor52" unique_id=446013975]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor52/StaticBody3D" unique_id=2101355484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor53" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1069544668]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421053, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor53" unique_id=1026385284]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor53/StaticBody3D" unique_id=416073843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor54" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=90806958]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421053, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor54" unique_id=469277379]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor54/StaticBody3D" unique_id=1768368372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor55" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=146667955]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor55" unique_id=1615788007]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor55/StaticBody3D" unique_id=1419614372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor56" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1903298821]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor56" unique_id=1703605595]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor56/StaticBody3D" unique_id=1817623215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor57" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=350293877]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor57" unique_id=1583556651]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor57/StaticBody3D" unique_id=1810183468]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor58" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1655839720]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor58" unique_id=1463697520]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor58/StaticBody3D" unique_id=1560397823]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor59" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1500180286]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor59" unique_id=2117301758]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor59/StaticBody3D" unique_id=788023334]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor60" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1518589045]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor60" unique_id=1562426446]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor60/StaticBody3D" unique_id=97600381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor61" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1394867412]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor61" unique_id=907899048]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor61/StaticBody3D" unique_id=1373793011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor62" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1098337010]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor62" unique_id=1358283371]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor62/StaticBody3D" unique_id=314243207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor63" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=486073191]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor63" unique_id=1189934273]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor63/StaticBody3D" unique_id=574330077]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor64" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=605537713]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor64" unique_id=1404013677]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor64/StaticBody3D" unique_id=1436925784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor65" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=453765171]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -10.526316, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor65" unique_id=1140039598]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor65/StaticBody3D" unique_id=42487711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor66" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=2126715645]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421053, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor66" unique_id=1736070858]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor66/StaticBody3D" unique_id=1909475565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor67" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1144670287]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -6.315789, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor67" unique_id=589595012]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor67/StaticBody3D" unique_id=1597039349]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor68" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=2129766341]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -4.210526, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor68" unique_id=1285309993]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor68/StaticBody3D" unique_id=1426153065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor69" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1389543434]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor69" unique_id=255991644]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor69/StaticBody3D" unique_id=677550420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor70" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1740911379]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor70" unique_id=163083854]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor70/StaticBody3D" unique_id=332034390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor71" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1579586744]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, 6.3157883)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor71" unique_id=548115439]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor71/StaticBody3D" unique_id=387880480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor72" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1965535371]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, 8.421052)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor72" unique_id=242515793]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor72/StaticBody3D" unique_id=474632185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor73" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1249876906]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -2.1052632, -1, 10.526315)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor73" unique_id=1436365203]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor73/StaticBody3D" unique_id=394000191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor74" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=170192141]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421052, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor74" unique_id=1827615032]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor74/StaticBody3D" unique_id=673804856]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor75" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=642485132]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, -8.421052, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor75" unique_id=136551474]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor75/StaticBody3D" unique_id=1369084827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor76" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1411029150]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor76" unique_id=1803786897]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor76/StaticBody3D" unique_id=15205655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor77" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1196854003]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor77" unique_id=1390735746]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor77/StaticBody3D" unique_id=1586176766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor78" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=2145682819]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052632, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor78" unique_id=1742555194]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor78/StaticBody3D" unique_id=699672834]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor79" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1054491095]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052632, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor79" unique_id=1039849694]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor79/StaticBody3D" unique_id=440323104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor80" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=599357948]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105274, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor80" unique_id=984550720]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor80/StaticBody3D" unique_id=2056863338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor81" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1417308217]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105274, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor81" unique_id=833205882]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor81/StaticBody3D" unique_id=1608305715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor82" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=569796480]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, 8.421053)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor82" unique_id=1824649677]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor82/StaticBody3D" unique_id=1814366887]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor83" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=238333899]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, 10.526316)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor83" unique_id=1181050643]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor83/StaticBody3D" unique_id=171013813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor84" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=381109803]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105274, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor84" unique_id=1019044637]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor84/StaticBody3D" unique_id=1529801220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor85" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1683791493]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105274, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor85" unique_id=1012565361]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor85/StaticBody3D" unique_id=1370787927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor86" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=270908609]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor86" unique_id=41531334]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor86/StaticBody3D" unique_id=1582029054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor87" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1397552502]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor87" unique_id=1551367727]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor87/StaticBody3D" unique_id=332824589]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor88" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1508056882]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor88" unique_id=1532913404]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor88/StaticBody3D" unique_id=1585527817]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor89" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=63187740]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor89" unique_id=1208003631]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor89/StaticBody3D" unique_id=1302476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor90" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=947387983]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 0, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor90" unique_id=1531959302]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor90/StaticBody3D" unique_id=828383190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor91" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=462697219]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052632, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor91" unique_id=1098838395]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor91/StaticBody3D" unique_id=1467736782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor92" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1201122628]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 4.2105274, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor92" unique_id=1487403243]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor92/StaticBody3D" unique_id=907012351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor93" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1537794798]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 6.31579, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor93" unique_id=2085432083]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor93/StaticBody3D" unique_id=1187786861]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor94" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1385489203]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, 2.1052632)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor94" unique_id=600180876]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor94/StaticBody3D" unique_id=1335660992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor95" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1506971504]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor95" unique_id=1123225503]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor95/StaticBody3D" unique_id=1992244324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor96" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1349272702]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, 6.3157883)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor96" unique_id=1891777366]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor96/StaticBody3D" unique_id=783022153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor97" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1760948936]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, 8.421052)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor97" unique_id=619401792]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor97/StaticBody3D" unique_id=834254166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor98" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1693180849]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 8.421053, -1, 10.526315)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor98" unique_id=1550815040]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor98/StaticBody3D" unique_id=1109266808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor99" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=325683917]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052642, -1, 4.210526)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor99" unique_id=861394425]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor99/StaticBody3D" unique_id=438579689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
-
-[node name="Floor100" type="MeshInstance3D" parent="FloorPanelManager/FloorPanels" unique_id=1036696724]
-transform = Transform3D(1.03, 0, 0, 0, 1, 0, 0, 0, 1.03, 2.1052642, -1, 6.315789)
-mesh = SubResource("PlaneMesh_sar82")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="FloorPanelManager/FloorPanels/Floor100" unique_id=2094395747]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorPanelManager/FloorPanels/Floor100/StaticBody3D" unique_id=797685026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_g7g4h")
+[node name="Floor100" parent="FloorPanelManager/FloorPanels" unique_id=751610003 instance=ExtResource("3_nd71p")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -2)
 
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
