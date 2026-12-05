@@ -27,6 +27,9 @@ wait_time = 0.07
 one_shot = true
 
 [node name="Head" type="Node3D" parent="." unique_id=512976613]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1951774520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6897079, -0.2011025)
+transform = Transform3D(1.0000001, 0, -5.960465e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0.99483156, 0.7853427, 2.4599185)
+
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
