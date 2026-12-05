@@ -22,6 +22,9 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
 
 func _process(delta: float) -> void:
+	if global_position.y < -10:
+		global_position.y = 100
+		die()
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
 		coyote_timer.start()
 	was_on_floor = is_on_floor()
@@ -49,3 +52,6 @@ func jump():
 	
 	jump_buffer_timer.stop()
 	coyote_timer.stop()
+
+func die():
+	pass
