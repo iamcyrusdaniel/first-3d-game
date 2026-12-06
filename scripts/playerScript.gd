@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal on_died
+
 @onready var head = $Head
 @onready var spring_arm = $Head/SpringArm3D
 @onready var camera = $Head/SpringArm3D/Camera3D
@@ -13,11 +15,15 @@ extends CharacterBody3D
 @export_range(0,100, 1) var speed:float = 0.0
 @export_range(0,100, 1) var jump_velocity:float = 0.0
 
+@export_range(1,10,1, "prefer_slider") var health:int
+
 var was_on_floor := false
 
 var mouse_sensitivity := 0.002
 
 var init_speed := 0.0
+
+var can_die = true
 
 func _ready() -> void:
 	init_speed = speed
@@ -26,9 +32,10 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		head.rotate_y(-event.relative.x * mouse_sensitivity)
-		spring_arm.rotation.x = clamp(spring_arm.rotation.x-event.relative.y * mouse_sensitivity, deg_to_rad(-89.0), deg_to_rad(89.0))
+		head.rotate_y(-event.relative.x * mouse_sensitivity * Engine.time_scale)
+		spring_arm.rotation.x = clamp(spring_arm.rotation.x-event.relative.y * mouse_sensitivity * Engine.time_scale, deg_to_rad(-89.0), deg_to_rad(89.0))
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if Engine.time_scale == 0.0: return
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -56,6 +63,8 @@ func _process(delta: float) -> void:
 func movement(delta):
 	if not is_on_floor():
 		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
+	else:
+		can_die = true
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
 	var target_speed = speed*10
@@ -78,9 +87,11 @@ func jump():
 	coyote_timer.stop()
 
 func _on_sprint_time_timeout() -> void:
-	speed = 65
+	speed = 45
 func _on_sprint_period_timeout() -> void:
 	speed = init_speed
 
 func die() -> void:
-	pass
+	if not can_die: return
+	on_died.emit()
+	can_die = false
