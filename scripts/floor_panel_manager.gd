@@ -4,7 +4,7 @@ signal on_event_started
 
 @onready var floorPanels = $FloorPanels.get_children()
 @onready var timer = $Timer
-var tileCount = 40
+@export var tileCount = 40
 
 func _ready() -> void:
 	await get_tree().create_timer(3).timeout
