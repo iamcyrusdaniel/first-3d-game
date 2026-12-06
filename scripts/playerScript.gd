@@ -74,7 +74,6 @@ func movement(delta):
 	elif speed == 0:
 		speed = originalSpeed
 		jump_velocity = original_jump_velocity
-	print(originalSpeed, speed)
 	if not is_on_floor():
 		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
 	var direction = Input.get_vector("left", "right", "up", "down")

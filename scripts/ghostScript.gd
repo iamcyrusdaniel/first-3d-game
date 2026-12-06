@@ -61,12 +61,12 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		collider.collision_mask = 0
 		collision_mask = 0
 		active = false
-		print("launched")
-		body.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
-		body.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
-		body.activateRagdoll(2)
-		visible = false
-		respawnTimer.start()
+		if !body.ragdoll:
+			body.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
+			body.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
+			body.activateRagdoll(2)
+			visible = false
+			respawnTimer.start()
 
 func _on_respawn_timer_timeout() -> void:
 	respawn()
