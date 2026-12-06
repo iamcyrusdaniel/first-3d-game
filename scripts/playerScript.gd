@@ -1,5 +1,10 @@
 extends CharacterBody3D
 
+var ragdoll = false
+@onready var ragdollTimer = $RagdollTimer
+@export var angularVelocity = Vector3.ZERO
+var rotationThreshold = 0.5
+
 @onready var head = $Head
 @onready var camera = $Head/SpringArm3D/Camera3D
 
@@ -11,6 +16,8 @@ extends CharacterBody3D
 
 @export_range(0,100, 1) var speed:float = 0.0
 @export_range(0,100, 1) var jump_velocity:float = 0.0
+var originalSpeed:float
+var original_jump_velocity:float
 
 var was_on_floor := false
 
@@ -22,6 +29,8 @@ func _ready() -> void:
 	init_speed = speed
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("Player Initialized")
+	originalSpeed = speed
+	original_jump_velocity = jump_velocity
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -40,7 +49,13 @@ func _process(delta: float) -> void:
 	if global_position.y < -10:
 		global_position.y = 100
 		die()
-	
+	if ragdoll:
+		rotation += angularVelocity * delta
+		angularVelocity = angularVelocity.lerp(Vector3.ZERO, 2.0 * delta)
+	else:
+		rotation = Vector3.ZERO
+		angularVelocity = Vector3.ZERO
+
 	if speed > init_speed:
 		camera.fov = move_toward(camera.fov, 100, 3)
 	else:
@@ -53,6 +68,13 @@ func _process(delta: float) -> void:
 		coyote_timer.start()
 
 func movement(delta):
+	if ragdoll:
+		speed = 0
+		jump_velocity = 0
+	elif speed == 0:
+		speed = originalSpeed
+		jump_velocity = original_jump_velocity
+	print(originalSpeed, speed)
 	if not is_on_floor():
 		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
 	var direction = Input.get_vector("left", "right", "up", "down")
@@ -82,3 +104,11 @@ func _on_sprint_period_timeout() -> void:
 
 func die() -> void:
 	pass
+
+func activateRagdoll(time):
+	ragdoll = true
+	ragdollTimer.wait_time = time
+	ragdollTimer.start()
+	await ragdollTimer.timeout
+	ragdollTimer.stop()
+	ragdoll = false

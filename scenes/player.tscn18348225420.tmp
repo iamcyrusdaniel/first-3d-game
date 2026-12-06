@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://be8qbmt0fe144"]
+
+[ext_resource type="Script" uid="uid://c1vktin3ti43r" path="res://scripts/playerScript.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p7o00"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1952914327]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+safe_margin = 0.1
+script = ExtResource("1_3vyb7")
+speed = 60.0
+jump_velocity = 15.0
+
+[node name="AbilityTimer" type="Timer" parent="." unique_id=91080971]
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=2114462478]
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBuffer" type="Timer" parent="." unique_id=1500938339]
+wait_time = 0.07
+one_shot = true
+
+[node name="SprintTime" type="Timer" parent="." unique_id=804402133]
+wait_time = 1.5
+one_shot = true
+
+[node name="SprintPeriod" type="Timer" parent="." unique_id=1236352351]
+wait_time = 0.15
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2124551791]
+shape = SubResource("CapsuleShape3D_sar82")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1792210327]
+mesh = SubResource("CapsuleMesh_p7o00")
+
+[node name="Head" type="Node3D" parent="." unique_id=512976613]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Head" unique_id=350160609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.163, 0.742, 0)
+spring_length = 3.2
+
+[node name="Camera3D" type="Camera3D" parent="Head/SpringArm3D" unique_id=1951774520]
+transform = Transform3D(1.0000001, 0, -5.960465e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0, 0, 0)
+fov = 80.0
+
+[connection signal="timeout" from="SprintTime" to="." method="_on_sprint_time_timeout"]
+[connection signal="timeout" from="SprintPeriod" to="." method="_on_sprint_period_timeout"]

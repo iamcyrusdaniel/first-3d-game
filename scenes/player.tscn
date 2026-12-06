@@ -15,6 +15,8 @@ script = ExtResource("1_3vyb7")
 speed = 60.0
 jump_velocity = 15.0
 
+[node name="RagdollTimer" type="Timer" parent="." unique_id=1588722933]
+
 [node name="AbilityTimer" type="Timer" parent="." unique_id=91080971]
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=2114462478]
