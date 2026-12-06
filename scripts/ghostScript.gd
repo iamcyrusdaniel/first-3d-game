@@ -1,7 +1,9 @@
 extends CharacterBody3D
 
-@onready var head = $Head
-@onready var camera = $Head/SpringArm3D/Camera3D
+@onready var collider = $Area3D
+@onready var respawnTimer = $RespawnTimer
+@onready var collisionDelay = $CollisionDelay
+var active = true
 
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $CoyoteTimer
@@ -22,10 +24,10 @@ func _ready() -> void:
 	init_speed = speed
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("Player Initialized")
+	respawn()
 
 func _process(delta: float) -> void:
-	speed = target.speed*5
-	print(target)
+	speed = target.speed * 5
 	if Input.is_action_just_pressed("jump"):
 		jump()
 	if coyote_time_active and not jump_buffer_timer.is_stopped():
@@ -53,8 +55,27 @@ func _on_sprint_time_timeout() -> void:
 	
 func die() -> void:
 	pass
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body == target and active:
+		collider.collision_mask = 0
+		collision_mask = 0
+		active = false
+		print("launched")
+		body.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
+		body.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
+		body.activateRagdoll(2)
+		visible = false
+		respawnTimer.start()
+
+func _on_respawn_timer_timeout() -> void:
+	respawn()
 	
-func _on_area_3d_area_entered(area: Area3D) -> void:
-	print(area)
-	if area == target:
-		area.velocity = Vector3(5, 5, 5)
+func respawn():
+	visible = true
+	collisionDelay.start()
+	await collisionDelay.timeout
+	active = true
+	collider.collision_mask = 1
+	collision_mask = 1
+	

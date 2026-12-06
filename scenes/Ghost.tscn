@@ -2,19 +2,31 @@
 
 [ext_resource type="Script" uid="uid://2leevn1l687q" path="res://scripts/ghostScript.gd" id="1_0rvn4"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pfrxy"]
+radius = 1.4023438
+height = 2.8046875
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
+radius = 1.6123047
+height = 3.2246094
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_p7o00"]
 
 [node name="Ghost" type="CharacterBody3D" unique_id=1952914327]
 collision_layer = 0
+collision_mask = 0
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 safe_margin = 0.1
 script = ExtResource("1_0rvn4")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=326968212]
+shape = SubResource("CapsuleShape3D_pfrxy")
+
 [node name="Area3D" type="Area3D" parent="." unique_id=1140328465]
+collision_layer = 0
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2124551791]
 shape = SubResource("CapsuleShape3D_sar82")
@@ -26,4 +38,11 @@ mesh = SubResource("CapsuleMesh_p7o00")
 wait_time = 0.07
 one_shot = true
 
-[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[node name="RespawnTimer" type="Timer" parent="." unique_id=1897850124]
+wait_time = 5.0
+
+[node name="CollisionDelay" type="Timer" parent="." unique_id=92303597]
+wait_time = 1.5
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]
