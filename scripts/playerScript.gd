@@ -122,6 +122,6 @@ func activateRagdoll(time):
 	await ragdollTimer.timeout
 	ragdollTimer.stop()
 	ragdoll = false
-	if not can_die: return
-	on_died.emit()
-	can_die = false
+	if can_die:
+		on_died.emit()
+		can_die = false
