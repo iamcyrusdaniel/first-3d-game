@@ -49,7 +49,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("jump"):
 		jump_buffer_timer.start()
 	if not jump_buffer_timer.is_stopped() and (is_on_floor() or not coyote_timer.is_stopped()):
@@ -113,7 +113,9 @@ func _on_sprint_period_timeout() -> void:
 	speed = init_speed
 
 func die() -> void:
-	pass
+	if can_die:
+		on_died.emit()
+		can_die = false
 
 func activateRagdoll(time):
 	ragdoll = true
@@ -122,6 +124,3 @@ func activateRagdoll(time):
 	await ragdollTimer.timeout
 	ragdollTimer.stop()
 	ragdoll = false
-	if can_die:
-		on_died.emit()
-		can_die = false
