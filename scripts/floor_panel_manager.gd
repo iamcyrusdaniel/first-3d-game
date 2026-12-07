@@ -1,19 +1,19 @@
 extends Node3D
 
+signal on_event_started
+
 @onready var floorPanels = $FloorPanels.get_children()
-var tileCount = 80
+@onready var timer = $Timer
+@export var tileCount = 40
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	await get_tree().create_timer(3).timeout
+	timer.timeout.emit()
+	timer.start()
 
 func _on_timer_timeout() -> void:
-	var chosenTiles = []
+	#var chosenTiles = []
+	on_event_started.emit()
 	var targets = []
 	var tempFloorPanels = floorPanels.duplicate()
 	tempFloorPanels.shuffle()

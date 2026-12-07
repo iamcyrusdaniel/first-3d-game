@@ -4,8 +4,8 @@
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sar82"]
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3smg6"]
-data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_3smg6"]
+size = Vector3(2.1, 0.001, 2.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ki4s3"]
 shading_mode = 0
@@ -18,15 +18,17 @@ mesh = SubResource("PlaneMesh_sar82")
 script = ExtResource("1_3smg6")
 
 [node name="DropTimer" type="Timer" parent="." unique_id=193587392]
+wait_time = 2.0
 one_shot = true
 
 [node name="ReturnTimer" type="Timer" parent="." unique_id=601955238]
+wait_time = 2.5
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1892409913]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=790931654]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_3smg6")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1159634640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+shape = SubResource("BoxShape3D_3smg6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1263023902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)

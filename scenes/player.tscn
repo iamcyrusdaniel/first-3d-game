@@ -12,8 +12,9 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 safe_margin = 0.1
 script = ExtResource("1_3vyb7")
-speed = 60.0
+speed = 30.0
 jump_velocity = 15.0
+health = 3
 
 [node name="RagdollTimer" type="Timer" parent="." unique_id=1588722933]
 
