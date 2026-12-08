@@ -1,21 +1,39 @@
 [gd_scene format=3 uid="uid://0gum5oyg7ol7"]
 
 [ext_resource type="Script" uid="uid://bnv68bvv56b80" path="res://scripts/floor_panel.gd" id="1_3smg6"]
+[ext_resource type="Texture2D" uid="uid://c138r27xbmu6h" path="res://assets/marked_walkway_junction_0.png" id="2_nod5s"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_sar82"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nod5s"]
+albedo_texture = ExtResource("2_nod5s")
+
+[sub_resource type="BoxMesh" id="BoxMesh_sar82"]
+material = SubResource("StandardMaterial3D_nod5s")
+size = Vector3(2, 0.1799375, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5cpy"]
+albedo_texture = ExtResource("2_nod5s")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ki4s3"]
+material = SubResource("StandardMaterial3D_b5cpy")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3smg6"]
 size = Vector3(2.1, 0.001, 2.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ki4s3"]
-shading_mode = 0
-albedo_color = Color(1, 0, 0, 0.5529412)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl7h"]
+transparency = 4
+albedo_color = Color(1, 0, 0, 0.60784316)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_pfrxy"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_nod5s"]
+material = SubResource("StandardMaterial3D_rcl7h")
 
 [node name="Floor" type="MeshInstance3D" unique_id=1645542248]
-mesh = SubResource("PlaneMesh_sar82")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.089468755, 0)
+mesh = SubResource("BoxMesh_sar82")
 script = ExtResource("1_3smg6")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=846557102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("PlaneMesh_ki4s3")
 
 [node name="DropTimer" type="Timer" parent="." unique_id=193587392]
 wait_time = 2.0
@@ -31,10 +49,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
 shape = SubResource("BoxShape3D_3smg6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1263023902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
-visible = false
-material_overlay = SubResource("StandardMaterial3D_ki4s3")
-mesh = SubResource("PlaneMesh_pfrxy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.091, 0)
+mesh = SubResource("PlaneMesh_nod5s")
 
 [connection signal="timeout" from="DropTimer" to="." method="_on_drop_timer_timeout"]
 [connection signal="timeout" from="ReturnTimer" to="." method="_on_return_timer_timeout"]
