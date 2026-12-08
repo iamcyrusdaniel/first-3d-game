@@ -124,3 +124,4 @@ func activateRagdoll(time):
 	await ragdollTimer.timeout
 	ragdollTimer.stop()
 	ragdoll = false
+	position.y += 1
