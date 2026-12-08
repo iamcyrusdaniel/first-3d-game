@@ -12,13 +12,13 @@ func _process(delta: float) -> void:
 	
 	if ray1.is_colliding():
 		var collider = ray1.get_collider()
-		if collider.is_in_group("Player") and !collider.ragdoll and !collider.invicible:
-			collider.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
-			collider.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
-			collider.activateRagdoll(2)
+		throwPlayer(collider)
 	if ray2.is_colliding():
 		var collider = ray2.get_collider()
+		throwPlayer(collider)
+
+func throwPlayer(collider):
 		if collider.is_in_group("Player") and !collider.ragdoll and !collider.invicible:
-			collider.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
+			collider.velocity = Vector3(randf_range(-20, 20), randf_range(10, 20), randf_range(-20, 20))
 			collider.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
 			collider.activateRagdoll(2)

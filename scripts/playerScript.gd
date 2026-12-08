@@ -88,7 +88,7 @@ func movement(delta):
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
 	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
-	var target_acc = 1
+	var target_acc = 0.12 if ragdoll else 1.0
 	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc)
 	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc)
 	if direction != Vector2.ZERO:
