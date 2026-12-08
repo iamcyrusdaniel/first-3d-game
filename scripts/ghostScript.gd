@@ -61,7 +61,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		collider.collision_mask = 0
 		collision_mask = 0
 		active = false
-		if !body.ragdoll:
+		if !body.ragdoll and !body.invicible:
 			body.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
 			body.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
 			body.activateRagdoll(2)

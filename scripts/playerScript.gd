@@ -14,8 +14,12 @@ var rotationThreshold = 0.5
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBuffer
 
+@onready var invincible_timer = $InvincibleTimer
+
 @onready var sprint_time = $SprintTime
 @onready var sprint_period = $SprintPeriod
+
+@export var invicible := false
 
 @export_range(0,100, 1) var speed:float = 0.0
 @export_range(0,100, 1) var jump_velocity:float = 0.0
@@ -50,6 +54,11 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
+	else:
+		can_die = true
+	
 	if Input.is_action_pressed("jump"):
 		jump_buffer_timer.start()
 	if not jump_buffer_timer.is_stopped() and (is_on_floor() or not coyote_timer.is_stopped()):
@@ -76,19 +85,9 @@ func _process(delta: float) -> void:
 		coyote_timer.start()
 
 func movement(delta):
-	if ragdoll:
-		speed = 0
-		jump_velocity = 0
-	elif speed == 0:
-		speed = originalSpeed
-		jump_velocity = original_jump_velocity
-	if not is_on_floor():
-		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
-	else:
-		can_die = true
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
-	var target_speed = speed*10
+	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
 	var target_acc = 1
 	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc)
 	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc)
@@ -102,6 +101,7 @@ func movement(delta):
 		sprint_time.stop()
 
 func jump():
+	if ragdoll: return
 	velocity.y = jump_velocity
 	
 	jump_buffer_timer.stop()
@@ -122,6 +122,11 @@ func activateRagdoll(time):
 	await ragdollTimer.timeout
 	ragdollTimer.stop()
 	ragdoll = false
+	invincible_timer.start()
+	invicible = true
 	if not can_die: return
 	on_died.emit()
 	can_die = false
+
+func _on_invincible_timer_timeout() -> void:
+	invicible = false
