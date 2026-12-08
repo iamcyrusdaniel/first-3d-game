@@ -113,7 +113,9 @@ func _on_sprint_period_timeout() -> void:
 	speed = init_speed
 
 func die() -> void:
-	pass
+	if can_die:
+		on_died.emit()
+		can_die = false
 
 func activateRagdoll(time):
 	ragdoll = true
@@ -124,9 +126,7 @@ func activateRagdoll(time):
 	ragdoll = false
 	invincible_timer.start()
 	invicible = true
-	if not can_die: return
-	on_died.emit()
-	can_die = false
+	position.y += 1
 
 func _on_invincible_timer_timeout() -> void:
 	invicible = false
