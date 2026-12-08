@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cqi737ipryqbo"]
+
+[ext_resource type="Script" uid="uid://dolntx8skmaqp" path="res://scripts/spinning_lasers.gd" id="1_d5xbf"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p7o00"]
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ki4s3"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 0.5529412)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pj23d"]
+material = SubResource("StandardMaterial3D_ki4s3")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 120.0
+
+[node name="SpinningLasers" type="Node3D" unique_id=1789078625]
+script = ExtResource("1_d5xbf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2111571938]
+mesh = SubResource("CylinderMesh_p7o00")
+
+[node name="Axis" type="Node3D" parent="." unique_id=1095317762]
+
+[node name="RayCast3D" type="RayCast3D" parent="Axis" unique_id=1001117370]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.34141445, 0)
+target_position = Vector3(0, 0, 60)
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="RayCast3D2" type="RayCast3D" parent="Axis" unique_id=1962632964]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.34141445, 0)
+target_position = Vector3(0, 0, -60)
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Axis" unique_id=1749062774]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pj23d")
