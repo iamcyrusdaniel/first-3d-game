@@ -2,13 +2,9 @@
 
 [ext_resource type="Script" uid="uid://2leevn1l687q" path="res://scripts/ghostScript.gd" id="1_0rvn4"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pfrxy"]
-radius = 1.4023438
-height = 2.8046875
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
-radius = 1.6123047
-height = 3.2246094
+radius = 0.20947266
+height = 0.5561886
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_p7o00"]
 
@@ -21,14 +17,12 @@ axis_lock_angular_z = true
 safe_margin = 0.1
 script = ExtResource("1_0rvn4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=326968212]
-shape = SubResource("CapsuleShape3D_pfrxy")
-
 [node name="Area3D" type="Area3D" parent="." unique_id=1140328465]
 collision_layer = 0
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2124551791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00029087067, 0)
 shape = SubResource("CapsuleShape3D_sar82")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1792210327]

@@ -62,8 +62,8 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		collision_mask = 0
 		active = false
 		if !body.ragdoll:
-			body.velocity = Vector3(randf_range(0, 10), 20, randf_range(0, 10))
-			body.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
+			body.velocity = Vector3(randf_range(20, 50), randf_range(20, 50), randf_range(20, 50))
+			body.angularVelocity = Vector3(randf_range(20, 60), randf_range(20, 60), randf_range(0, 50))
 			body.activateRagdoll(2)
 			visible = false
 			respawnTimer.start()
