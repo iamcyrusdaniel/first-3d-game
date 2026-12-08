@@ -35,6 +35,10 @@ script = ExtResource("1_3smg6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
 mesh = SubResource("PlaneMesh_ki4s3")
 
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1272178640]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -0.10279589, 0)
+mesh = SubResource("PlaneMesh_ki4s3")
+
 [node name="DropTimer" type="Timer" parent="." unique_id=193587392]
 wait_time = 2.0
 one_shot = true
