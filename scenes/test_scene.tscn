@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://dprdi0qlgttp1" path="res://scripts/floor_panel_manager.gd" id="2_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="3_nd71p"]
 [ext_resource type="PackedScene" uid="uid://cqi737ipryqbo" path="res://scenes/spinning_lasers.tscn" id="6_3qnke"]
+[ext_resource type="Script" uid="uid://vuend0cqngil" path="res://scripts/timerSpawner.gd" id="7_wtsjf"]
+[ext_resource type="PackedScene" uid="uid://s2k2jl3bpkuh" path="res://scenes/timeBoost.tscn" id="8_rnaij"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g7g4h"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -37,6 +39,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50555193, 0.84092546, 0.4994011)
 
 [node name="Ghost" parent="." unique_id=1952914327 node_paths=PackedStringArray("target") instance=ExtResource("2_7ddre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.466627, 3.9282646, 2.7489653)
 target = NodePath("../Player")
 
 [node name="FloorPanelManager" type="Node3D" parent="." unique_id=673429953]
@@ -920,4 +923,14 @@ transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -2)
 [node name="SpinningLasers" parent="." unique_id=1789078625 instance=ExtResource("6_3qnke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
+[node name="TimerSpawner" type="Node3D" parent="." unique_id=1821365891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("7_wtsjf")
+
+[node name="SpawnTimer" type="Timer" parent="TimerSpawner" unique_id=1221162244]
+
+[node name="TimeBoost" parent="." unique_id=1129887027 instance=ExtResource("8_rnaij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3018036, 0.61868227, 3.5440001)
+
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]
