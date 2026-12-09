@@ -939,8 +939,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3018036, 0.61868227, 3.5440
 
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33301795, 0)
-speed = 2.0
 
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="FloorPanelManager/RoundTimer" to="FloorPanelManager" method="_on_round_timer_timeout"]
