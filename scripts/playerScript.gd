@@ -108,7 +108,7 @@ func jump():
 	coyote_timer.stop()
 
 func _on_sprint_time_timeout() -> void:
-	speed = 45
+	speed = 65
 func _on_sprint_period_timeout() -> void:
 	speed = init_speed
 
