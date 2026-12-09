@@ -1,0 +1,994 @@
+[gd_scene format=3 uid="uid://gipenp1am3lu"]
+
+[ext_resource type="PackedScene" uid="uid://cb3dg5au03cuo" path="res://scenes/UserInterface/ui.tscn" id="1_qifiu"]
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_ccb4g"]
+[ext_resource type="PackedScene" uid="uid://dey5qt84lq6ru" path="res://scenes/Ghost.tscn" id="3_hgpvq"]
+[ext_resource type="Script" uid="uid://dprdi0qlgttp1" path="res://scripts/floor_panel_manager.gd" id="4_lv087"]
+[ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="5_bho47"]
+[ext_resource type="PackedScene" uid="uid://cqi737ipryqbo" path="res://scenes/spinning_lasers.tscn" id="6_7jfi3"]
+[ext_resource type="Script" uid="uid://vuend0cqngil" path="res://scripts/timerSpawner.gd" id="7_wdia4"]
+[ext_resource type="PackedScene" uid="uid://s2k2jl3bpkuh" path="res://scenes/timeBoost.tscn" id="8_cxawd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g7g4h"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_j8ivh"]
+sky_material = SubResource("ProceduralSkyMaterial_g7g4h")
+
+[sub_resource type="Environment" id="Environment_nd71p"]
+background_mode = 2
+sky = SubResource("Sky_j8ivh")
+glow_enabled = true
+
+[node name="TestScene" type="Node3D" unique_id=959511378]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1298092128]
+environment = SubResource("Environment_nd71p")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1639460172]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 50, 0)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303653192]
+
+[node name="UI" parent="CanvasLayer" unique_id=1766121686 instance=ExtResource("1_qifiu")]
+
+[node name="Player" parent="." unique_id=806077150 instance=ExtResource("2_ccb4g")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50555193, 0.84092546, 0.4994011)
+
+[node name="Ghost" parent="." unique_id=1952914327 node_paths=PackedStringArray("target") instance=ExtResource("3_hgpvq")]
+target = NodePath("../Player")
+
+[node name="FloorPanelManager" type="Node3D" parent="." unique_id=673429953]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("4_lv087")
+tileCount = 100
+
+[node name="Timer" type="Timer" parent="FloorPanelManager" unique_id=1440882106]
+wait_time = 7.0
+autostart = true
+
+[node name="FloorPanels" type="Node3D" parent="FloorPanelManager" unique_id=1214461428]
+
+[node name="Floor" parent="FloorPanelManager/FloorPanels" unique_id=1269915749 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 8)
+
+[node name="Floor2" parent="FloorPanelManager/FloorPanels" unique_id=1645542248 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 10)
+
+[node name="Floor7" parent="FloorPanelManager/FloorPanels" unique_id=247241066 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 8)
+
+[node name="Floor8" parent="FloorPanelManager/FloorPanels" unique_id=152969121 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 10)
+
+[node name="Floor9" parent="FloorPanelManager/FloorPanels" unique_id=715371777 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 4)
+
+[node name="Floor10" parent="FloorPanelManager/FloorPanels" unique_id=397714185 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 6)
+
+[node name="Floor11" parent="FloorPanelManager/FloorPanels" unique_id=944487471 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 4)
+
+[node name="Floor12" parent="FloorPanelManager/FloorPanels" unique_id=2080325043 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 6)
+
+[node name="Floor13" parent="FloorPanelManager/FloorPanels" unique_id=632580899 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 4)
+
+[node name="Floor17" parent="FloorPanelManager/FloorPanels" unique_id=1293864475 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 2)
+
+[node name="Floor18" parent="FloorPanelManager/FloorPanels" unique_id=1414815311 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 2)
+
+[node name="Floor19" parent="FloorPanelManager/FloorPanels" unique_id=904563793 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 2)
+
+[node name="Floor20" parent="FloorPanelManager/FloorPanels" unique_id=378558695 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 2)
+
+[node name="Floor14" parent="FloorPanelManager/FloorPanels" unique_id=1038836974 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 6)
+
+[node name="Floor15" parent="FloorPanelManager/FloorPanels" unique_id=398517865 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 4)
+
+[node name="Floor16" parent="FloorPanelManager/FloorPanels" unique_id=1940802904 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 6)
+
+[node name="Floor3" parent="FloorPanelManager/FloorPanels" unique_id=830258020 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 10)
+
+[node name="Floor4" parent="FloorPanelManager/FloorPanels" unique_id=885100140 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 8)
+
+[node name="Floor5" parent="FloorPanelManager/FloorPanels" unique_id=18481094 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 8)
+
+[node name="Floor6" parent="FloorPanelManager/FloorPanels" unique_id=749024210 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 10)
+
+[node name="Floor21" parent="FloorPanelManager/FloorPanels" unique_id=486494878 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 6)
+
+[node name="Floor22" parent="FloorPanelManager/FloorPanels" unique_id=14875771 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 10)
+
+[node name="Floor23" parent="FloorPanelManager/FloorPanels" unique_id=1388039616 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 4)
+
+[node name="Floor25" parent="FloorPanelManager/FloorPanels" unique_id=1889172737 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 2)
+
+[node name="Floor24" parent="FloorPanelManager/FloorPanels" unique_id=1148186106 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 8)
+
+[node name="Floor26" parent="FloorPanelManager/FloorPanels" unique_id=7185963 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 8)
+
+[node name="Floor27" parent="FloorPanelManager/FloorPanels" unique_id=373294911 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 10)
+
+[node name="Floor28" parent="FloorPanelManager/FloorPanels" unique_id=1120032776 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 8)
+
+[node name="Floor29" parent="FloorPanelManager/FloorPanels" unique_id=1484592288 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 10)
+
+[node name="Floor30" parent="FloorPanelManager/FloorPanels" unique_id=890995962 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 4)
+
+[node name="Floor31" parent="FloorPanelManager/FloorPanels" unique_id=1555239867 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 6)
+
+[node name="Floor32" parent="FloorPanelManager/FloorPanels" unique_id=931668712 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 4)
+
+[node name="Floor33" parent="FloorPanelManager/FloorPanels" unique_id=125348714 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 6)
+
+[node name="Floor34" parent="FloorPanelManager/FloorPanels" unique_id=1538465113 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 4)
+
+[node name="Floor35" parent="FloorPanelManager/FloorPanels" unique_id=1635186986 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 2)
+
+[node name="Floor36" parent="FloorPanelManager/FloorPanels" unique_id=2062146609 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 2)
+
+[node name="Floor37" parent="FloorPanelManager/FloorPanels" unique_id=113295027 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 2)
+
+[node name="Floor38" parent="FloorPanelManager/FloorPanels" unique_id=2006546318 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 2)
+
+[node name="Floor39" parent="FloorPanelManager/FloorPanels" unique_id=1696082756 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 6)
+
+[node name="Floor40" parent="FloorPanelManager/FloorPanels" unique_id=1628320574 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 4)
+
+[node name="Floor41" parent="FloorPanelManager/FloorPanels" unique_id=1731132027 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 6)
+
+[node name="Floor42" parent="FloorPanelManager/FloorPanels" unique_id=1825311547 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 10)
+
+[node name="Floor43" parent="FloorPanelManager/FloorPanels" unique_id=1636425656 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 8)
+
+[node name="Floor44" parent="FloorPanelManager/FloorPanels" unique_id=1401893773 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 8)
+
+[node name="Floor45" parent="FloorPanelManager/FloorPanels" unique_id=210174656 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 10)
+
+[node name="Floor46" parent="FloorPanelManager/FloorPanels" unique_id=1471231689 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 6)
+
+[node name="Floor47" parent="FloorPanelManager/FloorPanels" unique_id=56486450 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 10)
+
+[node name="Floor48" parent="FloorPanelManager/FloorPanels" unique_id=1802188815 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 4)
+
+[node name="Floor49" parent="FloorPanelManager/FloorPanels" unique_id=594541003 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 2)
+
+[node name="Floor50" parent="FloorPanelManager/FloorPanels" unique_id=1519085270 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 8)
+
+[node name="Floor51" parent="FloorPanelManager/FloorPanels" unique_id=264514956 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -2)
+
+[node name="Floor52" parent="FloorPanelManager/FloorPanels" unique_id=153176248 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 0)
+
+[node name="Floor53" parent="FloorPanelManager/FloorPanels" unique_id=1598475460 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -2)
+
+[node name="Floor54" parent="FloorPanelManager/FloorPanels" unique_id=29110865 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 0)
+
+[node name="Floor55" parent="FloorPanelManager/FloorPanels" unique_id=18391406 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -6)
+
+[node name="Floor56" parent="FloorPanelManager/FloorPanels" unique_id=1408929000 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -4)
+
+[node name="Floor57" parent="FloorPanelManager/FloorPanels" unique_id=29919979 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -6)
+
+[node name="Floor58" parent="FloorPanelManager/FloorPanels" unique_id=1327097936 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -4)
+
+[node name="Floor59" parent="FloorPanelManager/FloorPanels" unique_id=1747142713 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -6)
+
+[node name="Floor60" parent="FloorPanelManager/FloorPanels" unique_id=1594273275 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -8)
+
+[node name="Floor61" parent="FloorPanelManager/FloorPanels" unique_id=934120654 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -8)
+
+[node name="Floor62" parent="FloorPanelManager/FloorPanels" unique_id=781873851 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -8)
+
+[node name="Floor63" parent="FloorPanelManager/FloorPanels" unique_id=1922214847 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -8)
+
+[node name="Floor64" parent="FloorPanelManager/FloorPanels" unique_id=1100002138 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -4)
+
+[node name="Floor65" parent="FloorPanelManager/FloorPanels" unique_id=1242958402 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -6)
+
+[node name="Floor66" parent="FloorPanelManager/FloorPanels" unique_id=387324877 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -4)
+
+[node name="Floor67" parent="FloorPanelManager/FloorPanels" unique_id=1309473658 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 0)
+
+[node name="Floor68" parent="FloorPanelManager/FloorPanels" unique_id=1900905599 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -2)
+
+[node name="Floor69" parent="FloorPanelManager/FloorPanels" unique_id=15664471 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -2)
+
+[node name="Floor70" parent="FloorPanelManager/FloorPanels" unique_id=2009939734 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 0)
+
+[node name="Floor71" parent="FloorPanelManager/FloorPanels" unique_id=608665705 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -4)
+
+[node name="Floor72" parent="FloorPanelManager/FloorPanels" unique_id=1309233821 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 0)
+
+[node name="Floor73" parent="FloorPanelManager/FloorPanels" unique_id=458632870 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -6)
+
+[node name="Floor74" parent="FloorPanelManager/FloorPanels" unique_id=712091802 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -8)
+
+[node name="Floor75" parent="FloorPanelManager/FloorPanels" unique_id=551837660 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -2)
+
+[node name="Floor76" parent="FloorPanelManager/FloorPanels" unique_id=1998080194 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -2)
+
+[node name="Floor77" parent="FloorPanelManager/FloorPanels" unique_id=1479832179 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 0)
+
+[node name="Floor78" parent="FloorPanelManager/FloorPanels" unique_id=963076039 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -2)
+
+[node name="Floor79" parent="FloorPanelManager/FloorPanels" unique_id=635069703 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 0)
+
+[node name="Floor80" parent="FloorPanelManager/FloorPanels" unique_id=1914956020 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -6)
+
+[node name="Floor81" parent="FloorPanelManager/FloorPanels" unique_id=1618701416 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -4)
+
+[node name="Floor82" parent="FloorPanelManager/FloorPanels" unique_id=195206194 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -6)
+
+[node name="Floor83" parent="FloorPanelManager/FloorPanels" unique_id=174670897 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -4)
+
+[node name="Floor84" parent="FloorPanelManager/FloorPanels" unique_id=1962527197 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -6)
+
+[node name="Floor85" parent="FloorPanelManager/FloorPanels" unique_id=303713912 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -8)
+
+[node name="Floor86" parent="FloorPanelManager/FloorPanels" unique_id=1865783384 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -8)
+
+[node name="Floor87" parent="FloorPanelManager/FloorPanels" unique_id=2136053825 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -8)
+
+[node name="Floor88" parent="FloorPanelManager/FloorPanels" unique_id=1391580585 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -8)
+
+[node name="Floor89" parent="FloorPanelManager/FloorPanels" unique_id=53599721 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -4)
+
+[node name="Floor90" parent="FloorPanelManager/FloorPanels" unique_id=112649018 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -6)
+
+[node name="Floor91" parent="FloorPanelManager/FloorPanels" unique_id=1827249739 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -4)
+
+[node name="Floor92" parent="FloorPanelManager/FloorPanels" unique_id=99232868 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 0)
+
+[node name="Floor93" parent="FloorPanelManager/FloorPanels" unique_id=594846064 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -2)
+
+[node name="Floor94" parent="FloorPanelManager/FloorPanels" unique_id=1771917780 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -2)
+
+[node name="Floor95" parent="FloorPanelManager/FloorPanels" unique_id=986527228 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 0)
+
+[node name="Floor96" parent="FloorPanelManager/FloorPanels" unique_id=647925708 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -4)
+
+[node name="Floor97" parent="FloorPanelManager/FloorPanels" unique_id=1223759913 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 0)
+
+[node name="Floor98" parent="FloorPanelManager/FloorPanels" unique_id=788319467 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -6)
+
+[node name="Floor99" parent="FloorPanelManager/FloorPanels" unique_id=1883534838 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -8)
+
+[node name="Floor100" parent="FloorPanelManager/FloorPanels" unique_id=751610003 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -2)
+
+[node name="Floor101" parent="FloorPanelManager/FloorPanels" unique_id=601095232 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 6)
+
+[node name="Floor102" parent="FloorPanelManager/FloorPanels" unique_id=271365439 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 10)
+
+[node name="Floor111" parent="FloorPanelManager/FloorPanels" unique_id=279183398 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 12)
+
+[node name="Floor112" parent="FloorPanelManager/FloorPanels" unique_id=592224961 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 12)
+
+[node name="Floor113" parent="FloorPanelManager/FloorPanels" unique_id=1333205585 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 12)
+
+[node name="Floor114" parent="FloorPanelManager/FloorPanels" unique_id=606465362 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 12)
+
+[node name="Floor115" parent="FloorPanelManager/FloorPanels" unique_id=1876268908 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 12)
+
+[node name="Floor116" parent="FloorPanelManager/FloorPanels" unique_id=705500769 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 12)
+
+[node name="Floor117" parent="FloorPanelManager/FloorPanels" unique_id=956126726 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 12)
+
+[node name="Floor122" parent="FloorPanelManager/FloorPanels" unique_id=1310278241 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 8)
+
+[node name="Floor123" parent="FloorPanelManager/FloorPanels" unique_id=604985122 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 10)
+
+[node name="Floor124" parent="FloorPanelManager/FloorPanels" unique_id=1524076262 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 4)
+
+[node name="Floor125" parent="FloorPanelManager/FloorPanels" unique_id=195495897 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 6)
+
+[node name="Floor126" parent="FloorPanelManager/FloorPanels" unique_id=1531562435 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 2)
+
+[node name="Floor127" parent="FloorPanelManager/FloorPanels" unique_id=597318986 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -2)
+
+[node name="Floor128" parent="FloorPanelManager/FloorPanels" unique_id=1982156885 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 0)
+
+[node name="Floor129" parent="FloorPanelManager/FloorPanels" unique_id=1886455955 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -6)
+
+[node name="Floor130" parent="FloorPanelManager/FloorPanels" unique_id=1290251949 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -4)
+
+[node name="Floor131" parent="FloorPanelManager/FloorPanels" unique_id=563847512 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -8)
+
+[node name="Floor132" parent="FloorPanelManager/FloorPanels" unique_id=137800593 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 12)
+
+[node name="Floor118" parent="FloorPanelManager/FloorPanels" unique_id=606510487 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 12)
+
+[node name="Floor119" parent="FloorPanelManager/FloorPanels" unique_id=463718705 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 12)
+
+[node name="Floor120" parent="FloorPanelManager/FloorPanels" unique_id=783789224 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 12)
+
+[node name="Floor121" parent="FloorPanelManager/FloorPanels" unique_id=1094425148 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 12)
+
+[node name="Floor103" parent="FloorPanelManager/FloorPanels" unique_id=400499448 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 4)
+
+[node name="Floor104" parent="FloorPanelManager/FloorPanels" unique_id=573242183 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 2)
+
+[node name="Floor105" parent="FloorPanelManager/FloorPanels" unique_id=987827751 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 8)
+
+[node name="Floor106" parent="FloorPanelManager/FloorPanels" unique_id=1608001754 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -4)
+
+[node name="Floor107" parent="FloorPanelManager/FloorPanels" unique_id=1081348505 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 0)
+
+[node name="Floor108" parent="FloorPanelManager/FloorPanels" unique_id=1393826249 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -6)
+
+[node name="Floor109" parent="FloorPanelManager/FloorPanels" unique_id=13202482 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -8)
+
+[node name="Floor133" parent="FloorPanelManager/FloorPanels" unique_id=2122630291 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -10)
+
+[node name="Floor134" parent="FloorPanelManager/FloorPanels" unique_id=1402625756 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -10)
+
+[node name="Floor135" parent="FloorPanelManager/FloorPanels" unique_id=1783121434 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -10)
+
+[node name="Floor136" parent="FloorPanelManager/FloorPanels" unique_id=97943727 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -10)
+
+[node name="Floor137" parent="FloorPanelManager/FloorPanels" unique_id=807210272 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -10)
+
+[node name="Floor138" parent="FloorPanelManager/FloorPanels" unique_id=115726265 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -10)
+
+[node name="Floor139" parent="FloorPanelManager/FloorPanels" unique_id=849245583 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -10)
+
+[node name="Floor140" parent="FloorPanelManager/FloorPanels" unique_id=2041187895 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -10)
+
+[node name="Floor141" parent="FloorPanelManager/FloorPanels" unique_id=484319617 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -10)
+
+[node name="Floor142" parent="FloorPanelManager/FloorPanels" unique_id=1555670602 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -10)
+
+[node name="Floor143" parent="FloorPanelManager/FloorPanels" unique_id=1215318877 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -10)
+
+[node name="Floor144" parent="FloorPanelManager/FloorPanels" unique_id=578586197 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -10)
+
+[node name="Floor145" parent="FloorPanelManager/FloorPanels" unique_id=1544623322 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -12)
+
+[node name="Floor146" parent="FloorPanelManager/FloorPanels" unique_id=804089205 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -12)
+
+[node name="Floor147" parent="FloorPanelManager/FloorPanels" unique_id=1782935819 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -12)
+
+[node name="Floor148" parent="FloorPanelManager/FloorPanels" unique_id=1148042845 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -12)
+
+[node name="Floor149" parent="FloorPanelManager/FloorPanels" unique_id=714485191 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -12)
+
+[node name="Floor150" parent="FloorPanelManager/FloorPanels" unique_id=1579426000 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -12)
+
+[node name="Floor151" parent="FloorPanelManager/FloorPanels" unique_id=264583410 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -12)
+
+[node name="Floor152" parent="FloorPanelManager/FloorPanels" unique_id=148718410 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -12)
+
+[node name="Floor153" parent="FloorPanelManager/FloorPanels" unique_id=133874516 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -12)
+
+[node name="Floor154" parent="FloorPanelManager/FloorPanels" unique_id=797378809 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -12)
+
+[node name="Floor155" parent="FloorPanelManager/FloorPanels" unique_id=542846777 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -12)
+
+[node name="Floor156" parent="FloorPanelManager/FloorPanels" unique_id=2017681774 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -12)
+
+[node name="Floor157" parent="FloorPanelManager/FloorPanels" unique_id=1555503252 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -14)
+
+[node name="Floor158" parent="FloorPanelManager/FloorPanels" unique_id=1638699823 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -14)
+
+[node name="Floor159" parent="FloorPanelManager/FloorPanels" unique_id=163045357 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -14)
+
+[node name="Floor160" parent="FloorPanelManager/FloorPanels" unique_id=1105449323 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -14)
+
+[node name="Floor161" parent="FloorPanelManager/FloorPanels" unique_id=711815216 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -14)
+
+[node name="Floor162" parent="FloorPanelManager/FloorPanels" unique_id=434799974 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -14)
+
+[node name="Floor163" parent="FloorPanelManager/FloorPanels" unique_id=1287476055 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -14)
+
+[node name="Floor164" parent="FloorPanelManager/FloorPanels" unique_id=14500438 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -14)
+
+[node name="Floor165" parent="FloorPanelManager/FloorPanels" unique_id=1194355839 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -14)
+
+[node name="Floor166" parent="FloorPanelManager/FloorPanels" unique_id=1509982929 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -14)
+
+[node name="Floor167" parent="FloorPanelManager/FloorPanels" unique_id=1140481544 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -14)
+
+[node name="Floor169" parent="FloorPanelManager/FloorPanels" unique_id=83222532 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 8)
+
+[node name="Floor170" parent="FloorPanelManager/FloorPanels" unique_id=437749025 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 10)
+
+[node name="Floor171" parent="FloorPanelManager/FloorPanels" unique_id=1492571405 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 4)
+
+[node name="Floor172" parent="FloorPanelManager/FloorPanels" unique_id=553783217 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 6)
+
+[node name="Floor173" parent="FloorPanelManager/FloorPanels" unique_id=1018284177 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 2)
+
+[node name="Floor174" parent="FloorPanelManager/FloorPanels" unique_id=1209948566 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -2)
+
+[node name="Floor175" parent="FloorPanelManager/FloorPanels" unique_id=1490121664 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 0)
+
+[node name="Floor176" parent="FloorPanelManager/FloorPanels" unique_id=715993716 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -6)
+
+[node name="Floor177" parent="FloorPanelManager/FloorPanels" unique_id=1465082041 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -4)
+
+[node name="Floor178" parent="FloorPanelManager/FloorPanels" unique_id=2115186538 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -8)
+
+[node name="Floor179" parent="FloorPanelManager/FloorPanels" unique_id=1728226274 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 12)
+
+[node name="Floor180" parent="FloorPanelManager/FloorPanels" unique_id=1714233617 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 8)
+
+[node name="Floor181" parent="FloorPanelManager/FloorPanels" unique_id=601945824 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 10)
+
+[node name="Floor182" parent="FloorPanelManager/FloorPanels" unique_id=93565931 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 4)
+
+[node name="Floor183" parent="FloorPanelManager/FloorPanels" unique_id=793527710 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 6)
+
+[node name="Floor184" parent="FloorPanelManager/FloorPanels" unique_id=296730554 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 2)
+
+[node name="Floor185" parent="FloorPanelManager/FloorPanels" unique_id=909052361 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -2)
+
+[node name="Floor186" parent="FloorPanelManager/FloorPanels" unique_id=483041333 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 0)
+
+[node name="Floor187" parent="FloorPanelManager/FloorPanels" unique_id=1152794717 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -6)
+
+[node name="Floor188" parent="FloorPanelManager/FloorPanels" unique_id=1548821451 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -4)
+
+[node name="Floor189" parent="FloorPanelManager/FloorPanels" unique_id=2050425698 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -8)
+
+[node name="Floor190" parent="FloorPanelManager/FloorPanels" unique_id=1280553978 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 12)
+
+[node name="Floor197" parent="FloorPanelManager/FloorPanels" unique_id=1724655008 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 14)
+
+[node name="Floor198" parent="FloorPanelManager/FloorPanels" unique_id=150464781 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 14)
+
+[node name="Floor199" parent="FloorPanelManager/FloorPanels" unique_id=665046925 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 14)
+
+[node name="Floor200" parent="FloorPanelManager/FloorPanels" unique_id=825426241 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 14)
+
+[node name="Floor201" parent="FloorPanelManager/FloorPanels" unique_id=1350169195 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 14)
+
+[node name="Floor202" parent="FloorPanelManager/FloorPanels" unique_id=2098085343 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 14)
+
+[node name="Floor203" parent="FloorPanelManager/FloorPanels" unique_id=232097389 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 14)
+
+[node name="Floor204" parent="FloorPanelManager/FloorPanels" unique_id=1068495425 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 14)
+
+[node name="Floor205" parent="FloorPanelManager/FloorPanels" unique_id=1238441247 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 14)
+
+[node name="Floor206" parent="FloorPanelManager/FloorPanels" unique_id=1004865977 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 14)
+
+[node name="Floor207" parent="FloorPanelManager/FloorPanels" unique_id=891742001 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 14)
+
+[node name="Floor208" parent="FloorPanelManager/FloorPanels" unique_id=1081844152 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 16)
+
+[node name="Floor209" parent="FloorPanelManager/FloorPanels" unique_id=1644805231 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 16)
+
+[node name="Floor210" parent="FloorPanelManager/FloorPanels" unique_id=593205293 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 16)
+
+[node name="Floor211" parent="FloorPanelManager/FloorPanels" unique_id=1883787130 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 16)
+
+[node name="Floor212" parent="FloorPanelManager/FloorPanels" unique_id=27311105 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 16)
+
+[node name="Floor213" parent="FloorPanelManager/FloorPanels" unique_id=1699761220 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 16)
+
+[node name="Floor214" parent="FloorPanelManager/FloorPanels" unique_id=1302441939 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 16)
+
+[node name="Floor215" parent="FloorPanelManager/FloorPanels" unique_id=573661648 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 14)
+
+[node name="Floor216" parent="FloorPanelManager/FloorPanels" unique_id=30824494 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 16)
+
+[node name="Floor217" parent="FloorPanelManager/FloorPanels" unique_id=680639057 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 16)
+
+[node name="Floor218" parent="FloorPanelManager/FloorPanels" unique_id=220249644 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 16)
+
+[node name="Floor219" parent="FloorPanelManager/FloorPanels" unique_id=1341601451 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 16)
+
+[node name="Floor220" parent="FloorPanelManager/FloorPanels" unique_id=535888786 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 16)
+
+[node name="Floor221" parent="FloorPanelManager/FloorPanels" unique_id=670610065 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 14)
+
+[node name="Floor222" parent="FloorPanelManager/FloorPanels" unique_id=234608775 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 16)
+
+[node name="Floor223" parent="FloorPanelManager/FloorPanels" unique_id=1657507947 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 14)
+
+[node name="Floor224" parent="FloorPanelManager/FloorPanels" unique_id=469595641 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 16)
+
+[node name="Floor191" parent="FloorPanelManager/FloorPanels" unique_id=1900892124 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -10)
+
+[node name="Floor192" parent="FloorPanelManager/FloorPanels" unique_id=66777498 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -10)
+
+[node name="Floor193" parent="FloorPanelManager/FloorPanels" unique_id=936272029 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -12)
+
+[node name="Floor194" parent="FloorPanelManager/FloorPanels" unique_id=1619156928 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -12)
+
+[node name="Floor195" parent="FloorPanelManager/FloorPanels" unique_id=1626192292 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -14)
+
+[node name="Floor196" parent="FloorPanelManager/FloorPanels" unique_id=1610196593 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -14)
+
+[node name="Floor168" parent="FloorPanelManager/FloorPanels" unique_id=1111373387 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -14)
+
+[node name="Floor110" parent="FloorPanelManager/FloorPanels" unique_id=1340456708 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -2)
+
+[node name="Floor225" parent="FloorPanelManager/FloorPanels" unique_id=660518285 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 6)
+
+[node name="Floor226" parent="FloorPanelManager/FloorPanels" unique_id=1221477316 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 10)
+
+[node name="Floor227" parent="FloorPanelManager/FloorPanels" unique_id=102383843 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 4)
+
+[node name="Floor228" parent="FloorPanelManager/FloorPanels" unique_id=832033662 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 2)
+
+[node name="Floor229" parent="FloorPanelManager/FloorPanels" unique_id=1969323344 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 8)
+
+[node name="Floor230" parent="FloorPanelManager/FloorPanels" unique_id=1085100101 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -4)
+
+[node name="Floor231" parent="FloorPanelManager/FloorPanels" unique_id=1802572489 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 0)
+
+[node name="Floor232" parent="FloorPanelManager/FloorPanels" unique_id=1524026618 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -6)
+
+[node name="Floor233" parent="FloorPanelManager/FloorPanels" unique_id=905055072 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -8)
+
+[node name="Floor234" parent="FloorPanelManager/FloorPanels" unique_id=1527812822 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -2)
+
+[node name="Floor235" parent="FloorPanelManager/FloorPanels" unique_id=673415298 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 6)
+
+[node name="Floor236" parent="FloorPanelManager/FloorPanels" unique_id=1051204882 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 10)
+
+[node name="Floor237" parent="FloorPanelManager/FloorPanels" unique_id=282410580 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 12)
+
+[node name="Floor238" parent="FloorPanelManager/FloorPanels" unique_id=1030738215 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 12)
+
+[node name="Floor239" parent="FloorPanelManager/FloorPanels" unique_id=863502076 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 4)
+
+[node name="Floor240" parent="FloorPanelManager/FloorPanels" unique_id=481898790 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 2)
+
+[node name="Floor241" parent="FloorPanelManager/FloorPanels" unique_id=1675648351 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 8)
+
+[node name="Floor242" parent="FloorPanelManager/FloorPanels" unique_id=1190733067 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -4)
+
+[node name="Floor243" parent="FloorPanelManager/FloorPanels" unique_id=1371941199 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 0)
+
+[node name="Floor244" parent="FloorPanelManager/FloorPanels" unique_id=599661978 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -6)
+
+[node name="Floor245" parent="FloorPanelManager/FloorPanels" unique_id=1210930936 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -8)
+
+[node name="Floor246" parent="FloorPanelManager/FloorPanels" unique_id=799362239 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -10)
+
+[node name="Floor247" parent="FloorPanelManager/FloorPanels" unique_id=1517292976 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -10)
+
+[node name="Floor248" parent="FloorPanelManager/FloorPanels" unique_id=771932526 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -12)
+
+[node name="Floor249" parent="FloorPanelManager/FloorPanels" unique_id=1639529303 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -12)
+
+[node name="Floor250" parent="FloorPanelManager/FloorPanels" unique_id=725972547 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -14)
+
+[node name="Floor251" parent="FloorPanelManager/FloorPanels" unique_id=1007359353 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 14)
+
+[node name="Floor252" parent="FloorPanelManager/FloorPanels" unique_id=906542905 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 14)
+
+[node name="Floor253" parent="FloorPanelManager/FloorPanels" unique_id=2136305148 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 16)
+
+[node name="Floor254" parent="FloorPanelManager/FloorPanels" unique_id=2136678052 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 16)
+
+[node name="Floor255" parent="FloorPanelManager/FloorPanels" unique_id=561162428 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -14)
+
+[node name="Floor257" parent="FloorPanelManager/FloorPanels" unique_id=121996988 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -16.016)
+
+[node name="Floor258" parent="FloorPanelManager/FloorPanels" unique_id=772600824 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -16.016)
+
+[node name="Floor259" parent="FloorPanelManager/FloorPanels" unique_id=494769185 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -16.016)
+
+[node name="Floor260" parent="FloorPanelManager/FloorPanels" unique_id=68449273 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -16.016)
+
+[node name="Floor261" parent="FloorPanelManager/FloorPanels" unique_id=135426185 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -16.016)
+
+[node name="Floor262" parent="FloorPanelManager/FloorPanels" unique_id=1287709824 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -16.016)
+
+[node name="Floor263" parent="FloorPanelManager/FloorPanels" unique_id=925987545 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -16.016)
+
+[node name="Floor264" parent="FloorPanelManager/FloorPanels" unique_id=161020534 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -16.016)
+
+[node name="Floor265" parent="FloorPanelManager/FloorPanels" unique_id=1289604965 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -16.016)
+
+[node name="Floor266" parent="FloorPanelManager/FloorPanels" unique_id=1293249131 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -16.016)
+
+[node name="Floor267" parent="FloorPanelManager/FloorPanels" unique_id=1075529262 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -16.016)
+
+[node name="Floor268" parent="FloorPanelManager/FloorPanels" unique_id=1282185606 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -16.016)
+
+[node name="Floor269" parent="FloorPanelManager/FloorPanels" unique_id=1582877051 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -16.016)
+
+[node name="Floor273" parent="FloorPanelManager/FloorPanels" unique_id=873677863 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 8)
+
+[node name="Floor274" parent="FloorPanelManager/FloorPanels" unique_id=1226363803 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 10)
+
+[node name="Floor275" parent="FloorPanelManager/FloorPanels" unique_id=2038040130 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 4)
+
+[node name="Floor276" parent="FloorPanelManager/FloorPanels" unique_id=1825524244 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 6)
+
+[node name="Floor277" parent="FloorPanelManager/FloorPanels" unique_id=1823002379 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 2)
+
+[node name="Floor278" parent="FloorPanelManager/FloorPanels" unique_id=279461150 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -2)
+
+[node name="Floor279" parent="FloorPanelManager/FloorPanels" unique_id=54978740 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 0)
+
+[node name="Floor280" parent="FloorPanelManager/FloorPanels" unique_id=1127501111 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -6)
+
+[node name="Floor281" parent="FloorPanelManager/FloorPanels" unique_id=2026593045 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -4)
+
+[node name="Floor282" parent="FloorPanelManager/FloorPanels" unique_id=26048876 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -8)
+
+[node name="Floor283" parent="FloorPanelManager/FloorPanels" unique_id=844715682 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 12)
+
+[node name="Floor284" parent="FloorPanelManager/FloorPanels" unique_id=756414485 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 14)
+
+[node name="Floor285" parent="FloorPanelManager/FloorPanels" unique_id=2089713255 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 16)
+
+[node name="Floor286" parent="FloorPanelManager/FloorPanels" unique_id=893091196 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -10)
+
+[node name="Floor287" parent="FloorPanelManager/FloorPanels" unique_id=1558757209 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -12)
+
+[node name="Floor288" parent="FloorPanelManager/FloorPanels" unique_id=1843477723 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -14)
+
+[node name="Floor289" parent="FloorPanelManager/FloorPanels" unique_id=79229680 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -16.016)
+
+[node name="Floor270" parent="FloorPanelManager/FloorPanels" unique_id=762006262 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -16.016)
+
+[node name="Floor271" parent="FloorPanelManager/FloorPanels" unique_id=68237141 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -16.016)
+
+[node name="Floor272" parent="FloorPanelManager/FloorPanels" unique_id=881872041 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -16.016)
+
+[node name="Floor256" parent="FloorPanelManager/FloorPanels" unique_id=1105869657 instance=ExtResource("5_bho47")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -2)
+
+[node name="SpinningLasers" parent="." unique_id=1789078625 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = -4.0
+
+[node name="SpinningLasers" parent="SpinningLasers" unique_id=431448964 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 0.9623759, 0.27172172, 0, -0.27172172, 0.9623759, 0, 1, 0)
+speed = -3.0
+
+[node name="SpinningLasers" parent="SpinningLasers/SpinningLasers" unique_id=1585451012 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 0.64597774, -0.7633562, 0, 0.7633562, 0.64597774, 0, 1, 0)
+speed = 2.0
+
+[node name="SpinningLasers2" parent="SpinningLasers/SpinningLasers/SpinningLasers" unique_id=140928 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(-0.97169065, -0.19587903, 0.13209337, 0.19587906, -0.3553337, 0.91398555, -0.13209338, 0.9139855, 0.38364312, 0, 0, 0)
+speed = 3.0
+
+[node name="SpinningLasers3" parent="SpinningLasers/SpinningLasers/SpinningLasers/SpinningLasers2" unique_id=2075561644 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(-0.30004773, -0.89487, 0.33042216, -0.343466, 0.42449647, 0.83775544, -0.88994545, 0.13787782, -0.43472666, 0, 0, 0)
+speed = -4.0
+
+[node name="SpinningLasers4" parent="SpinningLasers/SpinningLasers/SpinningLasers/SpinningLasers2/SpinningLasers3" unique_id=1700581323 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1.0000001, 0, 7.450581e-09, 0, 1, 0, -7.450581e-09, -1.8626451e-08, 1.0000001, 0, 0, 0)
+speed = -4.0
+
+[node name="SpinningLasers2" parent="." unique_id=2094124301 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = 2.0
+
+[node name="SpinningLasers9" parent="." unique_id=1533773882 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(0.67892283, -0.3848312, 0.6252749, 0.5722707, 0.81089413, -0.122298606, -0.4599674, 0.44085777, 0.7707621, 0, 1, 0)
+speed = -1.0
+
+[node name="SpinningLasers10" parent="." unique_id=1427561012 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = -2.0
+
+[node name="SpinningLasers11" parent="." unique_id=924455023 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = -3.0
+
+[node name="SpinningLasers3" parent="." unique_id=554681612 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = 3.0
+
+[node name="SpinningLasers6" parent="." unique_id=1743507653 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(-0.71083987, 0, -0.7033539, 0, 1, 0, 0.7033539, 0, -0.71083987, 0, 3, 0)
+
+[node name="SpinningLasers7" parent="." unique_id=2143387378 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(-0.71083987, 0, -0.7033539, 0, 1, 0, 0.7033539, 0, -0.71083987, 0, 3, 0)
+speed = 2.0
+
+[node name="SpinningLasers8" parent="." unique_id=785971131 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(-0.71083987, 0, -0.7033539, 0, 1, 0, 0.7033539, 0, -0.71083987, 0, 3, 0)
+speed = 3.0
+
+[node name="SpinningLasers4" parent="." unique_id=172473847 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = 4.0
+
+[node name="SpinningLasers5" parent="." unique_id=1017923615 instance=ExtResource("6_7jfi3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+speed = 5.0
+
+[node name="TimerSpawner" type="Node3D" parent="." unique_id=1821365891]
+script = ExtResource("7_wdia4")
+
+[node name="SpawnTimer" type="Timer" parent="TimerSpawner" unique_id=1221162244]
+
+[node name="TimeBoost" parent="." unique_id=1129887027 instance=ExtResource("8_cxawd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3018036, 0.61868227, 3.5440001)
+
+[connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]
