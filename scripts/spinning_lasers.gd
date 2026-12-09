@@ -4,7 +4,7 @@ extends Node3D
 @onready var ray1 = $Axis/RayCast3D
 @onready var ray2 = $Axis/RayCast3D2
 
-@export_range(1,100, 1) var speed:float = 1
+@export_range(-100,100, 1) var speed:float = 1
 
 func _process(delta: float) -> void:
 	axis.rotate_y(deg_to_rad(delta*speed*10))
