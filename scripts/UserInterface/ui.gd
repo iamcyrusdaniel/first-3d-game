@@ -1,10 +1,14 @@
 extends Control
 
-@onready var floor_panel_manager = $"../../FloorPanelManager"
+@onready var floor_panel_manager = %FloorPanelManager
 @onready var announcement_panel = $Announcement
 @onready var announcement = $Announcement/Label
+@onready var game_timer = $GameTimer/Label
 
 @onready var health_bar = $HealthBar
+
+@onready var round_timer = floor_panel_manager.get_node("RoundTimer")
+
 
 var count_down = 3
 var lives = 3
@@ -31,11 +35,14 @@ func _ready() -> void:
 		announcement_panel.visible = true
 		while count_down > 0:
 			announcement.text = str(count_down)
-			await get_tree().create_timer(0.7).timeout
+			await get_tree().create_timer(0.68).timeout
 			count_down -= 1
 		announcement.text = "!!!"
 		await get_tree().create_timer(1).timeout
 		announcement_panel.visible = false)
+
+func _process(_delta: float) -> void:
+	game_timer.text = str(int(round_timer.time_left))
 
 func _on_try_again_pressed() -> void:
 	Engine.time_scale = 1.0

@@ -6,9 +6,17 @@ extends Node3D
 
 @export_range(-100,100, 1) var speed:float = 1
 
+func _ready() -> void:
+	GameManager.on_round_ended.connect(func():
+		axis.visible = false)
+	GameManager.on_round_started.connect(func():
+		axis.visible = true
+		speed = 2
+		axis.rotation.y = 0)
+
 func _process(delta: float) -> void:
 	axis.rotate_y(deg_to_rad(delta*speed*10))
-	speed *= 1.000001
+	speed *= 1.000002
 	
 	if ray1.is_colliding():
 		var collider = ray1.get_collider()

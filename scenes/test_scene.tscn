@@ -36,20 +36,25 @@ shadow_enabled = true
 
 [node name="Player" parent="." unique_id=806077150 instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50555193, 0.84092546, 0.4994011)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3324733, 0.84092546, 2.0193982)
 
 [node name="Ghost" parent="." unique_id=1952914327 node_paths=PackedStringArray("target") instance=ExtResource("2_7ddre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.466627, 3.9282646, 2.7489653)
 target = NodePath("../Player")
 
 [node name="FloorPanelManager" type="Node3D" parent="." unique_id=673429953]
+unique_name_in_owner = true
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("2_j8ivh")
-tileCount = 100
+tileCount = 110
 
 [node name="Timer" type="Timer" parent="FloorPanelManager" unique_id=1440882106]
 wait_time = 7.0
 autostart = true
+
+[node name="RoundTimer" type="Timer" parent="FloorPanelManager" unique_id=1813783055]
+wait_time = 7.0
+one_shot = true
 
 [node name="FloorPanels" type="Node3D" parent="FloorPanelManager" unique_id=1214461428]
 
@@ -934,3 +939,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3018036, 0.61868227, 3.5440
 
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33301795, 0)
+speed = 2.0
+
+[connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
+[connection signal="timeout" from="FloorPanelManager/RoundTimer" to="FloorPanelManager" method="_on_round_timer_timeout"]

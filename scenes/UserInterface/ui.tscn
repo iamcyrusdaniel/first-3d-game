@@ -44,6 +44,26 @@ label_settings = SubResource("LabelSettings_pj23d")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="GameTimer" type="PanelContainer" parent="." unique_id=814200314]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_right = -8.0
+offset_bottom = 51.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
+
+[node name="Label" type="Label" parent="GameTimer" unique_id=2140009001]
+layout_mode = 2
+size_flags_vertical = 1
+text = "99"
+label_settings = SubResource("LabelSettings_pj23d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="HealthBar" type="HBoxContainer" parent="." unique_id=1622562360]
 layout_mode = 1
 offset_left = 16.0
