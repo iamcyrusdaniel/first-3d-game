@@ -22,6 +22,7 @@ var rotationThreshold = 0.5
 @export var invicible := false
 
 @export_range(0,100, 1) var speed:float = 0.0
+@export_range(0,100, 1) var sprinting_speed:float = 0.0
 @export_range(0,100, 1) var jump_velocity:float = 0.0
 var originalSpeed:float
 var original_jump_velocity:float
@@ -74,7 +75,7 @@ func _process(delta: float) -> void:
 		angularVelocity = Vector3.ZERO
 
 	if speed > init_speed:
-		camera.fov = move_toward(camera.fov, 100, 3)
+		camera.fov = move_toward(camera.fov, 105, 3)
 	else:
 		camera.fov = move_toward(camera.fov, 80, 3)
 	
@@ -108,7 +109,7 @@ func jump():
 	coyote_timer.stop()
 
 func _on_sprint_time_timeout() -> void:
-	speed = 65
+	speed = sprinting_speed
 func _on_sprint_period_timeout() -> void:
 	speed = init_speed
 
