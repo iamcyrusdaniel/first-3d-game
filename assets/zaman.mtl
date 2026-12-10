@@ -1,0 +1,77 @@
+# Blender 4.0.2 MTL File: 'zaman.blend'
+# www.blender.org
+
+newmtl Material
+Ns 1000.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Material.001
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.025471 0.025471 0.025471
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Material.002
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd blender/textures/Wood060_4K-JPG/Wood060_4K-JPG_Color.jpg
+map_Ns blender/textures/Wood060_4K-JPG/Wood060_4K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 blender/textures/Wood060_4K-JPG/Wood060_4K-JPG_NormalGL.jpg
+
+newmtl Material.003
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd blender/textures/Metal008_4K-JPG/Metal008_4K-JPG_Color.jpg
+map_Ns blender/textures/Metal008_4K-JPG/Metal008_4K-JPG_Roughness.jpg
+map_refl blender/textures/Metal008_4K-JPG/Metal008_4K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 blender/textures/Metal008_4K-JPG/Metal008_4K-JPG_NormalGL.jpg
+
+newmtl Material.005
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.745530 0.584053 0.381299
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Material.006
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl kurma.001
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd blender/textures/Metal047B_4K-JPG/Metal047B_4K-JPG_Color.jpg
+map_Ns blender/textures/Metal047B_4K-JPG/Metal047B_4K-JPG_Roughness.jpg
+map_refl blender/textures/Metal047B_4K-JPG/Metal047B_4K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 blender/textures/Metal047B_4K-JPG/Metal047B_4K-JPG_NormalGL.jpg
