@@ -21,14 +21,55 @@ background_mode = 2
 sky = SubResource("Sky_j8ivh")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfrxy"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sar82"]
+material = SubResource("StandardMaterial3D_pfrxy")
+size = Vector2(200, 200)
+
 [node name="TestScene" type="Node3D" unique_id=959511378]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1298092128]
 environment = SubResource("Environment_nd71p")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1639460172]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 50, 0)
+[node name="DirectionalLight3D" type="SpotLight3D" parent="." unique_id=1775088205]
+transform = Transform3D(0.8800245, 0.09368449, 0.46559608, -0.45195916, 0.46638566, 0.76040584, -0.14590918, -0.8796063, 0.4527724, 90, 150, 90)
+light_indirect_energy = 0.0
+light_size = 1.0
 shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D2" type="SpotLight3D" parent="." unique_id=1829851297]
+transform = Transform3D(0.20334989, 0.88385856, -0.42123973, -0.45195934, 0.46638578, 0.760406, 0.8685515, 0.03575483, 0.49430755, -90, 150, 90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D3" type="SpotLight3D" parent="." unique_id=1776305434]
+transform = Transform3D(-0.88354003, 0.2677155, -0.38429874, -0.34941226, 0.16961111, 0.92148966, 0.3118784, 0.94845164, -0.05631511, -90, 150, -90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D4" type="SpotLight3D" parent="." unique_id=1351185041]
+transform = Transform3D(-0.89153683, -0.452886, 0.0074985716, -0.054514214, 0.12372023, 0.9908186, -0.4496556, 0.88294256, -0.13498986, 90, 150, -90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303653192]
 
@@ -937,8 +978,30 @@ script = ExtResource("7_wtsjf")
 [node name="TimeBoost" parent="." unique_id=1129887027 instance=ExtResource("8_rnaij")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3018036, 0.61868227, 3.5440001)
 
-[connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
-[connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1665378882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+mesh = SubResource("PlaneMesh_sar82")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1120182948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 190, 0)
+mesh = SubResource("PlaneMesh_sar82")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1862568867]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 95, 100)
+mesh = SubResource("PlaneMesh_sar82")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1777274446]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 95, -100)
+mesh = SubResource("PlaneMesh_sar82")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1133785718]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -100, 95, 0)
+mesh = SubResource("PlaneMesh_sar82")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=2090951766]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 100, 95, 0)
+mesh = SubResource("PlaneMesh_sar82")
 
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="FloorPanelManager/RoundTimer" to="FloorPanelManager" method="_on_round_timer_timeout"]
+[connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]
