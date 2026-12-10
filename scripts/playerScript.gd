@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 		jump_buffer_timer.start()
 	if not jump_buffer_timer.is_stopped() and (is_on_floor() or not coyote_timer.is_stopped()):
 		jump()
-	if global_position.y < -10:
+	if global_position.y < -8:
 		global_position.y = 100
 		die()
 	if ragdoll:
