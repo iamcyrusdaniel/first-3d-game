@@ -10,6 +10,8 @@ var rotationThreshold = 0.5
 @onready var head = $Head
 @onready var spring_arm = $Head/SpringArm3D
 @onready var camera = $Head/SpringArm3D/Camera3D
+@onready var self_body = $Body
+@onready var sprint_particles = $Body/SprintParticles
 
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBuffer
@@ -22,6 +24,7 @@ var rotationThreshold = 0.5
 @export var invicible := false
 
 @export_range(0,100, 1) var speed:float = 0.0
+@export_range(0,100, 1) var sprinting_speed:float = 0.0
 @export_range(0,100, 1) var jump_velocity:float = 0.0
 var originalSpeed:float
 var original_jump_velocity:float
@@ -72,9 +75,9 @@ func _process(delta: float) -> void:
 	else:
 		rotation = Vector3.ZERO
 		angularVelocity = Vector3.ZERO
-
+	
 	if speed > init_speed:
-		camera.fov = move_toward(camera.fov, 100, 3)
+		camera.fov = move_toward(camera.fov, 105, 3)
 	else:
 		camera.fov = move_toward(camera.fov, 80, 3)
 	
@@ -91,7 +94,9 @@ func movement(delta):
 	var target_acc = 0.12 if ragdoll else 1.0
 	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc)
 	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc)
+	
 	if direction != Vector2.ZERO:
+		#$Body.look_at(Vector3())
 		if sprint_time.is_stopped() and speed == init_speed:
 			sprint_time.start()
 		sprint_period.stop()
@@ -108,9 +113,11 @@ func jump():
 	coyote_timer.stop()
 
 func _on_sprint_time_timeout() -> void:
-	speed = 65
+	speed = sprinting_speed
+	sprint_particles.emitting = true
 func _on_sprint_period_timeout() -> void:
 	speed = init_speed
+	sprint_particles.emitting = false
 
 func die() -> void:
 	if can_die:
