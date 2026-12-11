@@ -11,7 +11,7 @@ var rotationThreshold = 0.5
 @onready var spring_arm = $Head/SpringArm3D
 @onready var camera = $Head/SpringArm3D/Camera3D
 @onready var self_body = $Body
-@onready var sprint_particles = $Body/SprintParticles
+@onready var sprint_particles = $SprintParticles
 
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBuffer

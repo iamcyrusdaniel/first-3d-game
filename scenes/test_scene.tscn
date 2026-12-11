@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dey5qt84lq6ru" path="res://scenes/Ghost.tscn" id="2_7ddre"]
 [ext_resource type="Script" uid="uid://dprdi0qlgttp1" path="res://scripts/floor_panel_manager.gd" id="2_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="3_nd71p"]
+[ext_resource type="PackedScene" uid="uid://podl5i7o8win" path="res://scenes/oxi.tscn" id="4_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://cqi737ipryqbo" path="res://scenes/spinning_lasers.tscn" id="6_3qnke"]
 [ext_resource type="Script" uid="uid://vuend0cqngil" path="res://scripts/timerSpawner.gd" id="7_wtsjf"]
 
@@ -81,6 +82,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3324733, 0.84092546, 2.019
 [node name="Ghost" parent="." unique_id=1952914327 node_paths=PackedStringArray("target") instance=ExtResource("2_7ddre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.737923, 2.624715, 6.6231537)
 target = NodePath("../Player")
+
+[node name="Oxi" parent="." unique_id=1601088896 node_paths=PackedStringArray("player") instance=ExtResource("4_h3xc6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.819702, 0)
+player = NodePath("../Player")
 
 [node name="FloorPanelManager" type="Node3D" parent="." unique_id=673429953]
 unique_name_in_owner = true
