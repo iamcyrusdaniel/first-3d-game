@@ -3,18 +3,16 @@ extends Node3D
 @onready var timerScene = preload("res://scenes/timeBoost.tscn")
 @onready var spawnTimer = $SpawnTimer
 
-# Called when the node enters the scene tree for the first time.
+@onready var floor_panel_manager = %FloorPanelManager
+
 func _ready() -> void:
 	spawnTimer.start()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func _on_spawn_timer_timeout() -> void:
+	if not GameManager.round_in_progress: return
 	var newTimer = timerScene.instantiate()
-	newTimer.position.x += randi_range(-100, 100)
-	newTimer.position.z += randi_range(-100, 100)
+	newTimer.position = Vector3(randi_range(-16, 16), 1.2, randi_range(-16, 16)).snapped(Vector3(4,0,4))
 	get_tree().current_scene.add_child(newTimer)
 	spawnTimer.start()
-	
+	await get_tree().process_frame
+	newTimer.floor_panel_manager = floor_panel_manager
