@@ -34,42 +34,6 @@ size = Vector2(200, 200)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1298092128]
 environment = SubResource("Environment_nd71p")
 
-[node name="DirectionalLight3D" type="SpotLight3D" parent="." unique_id=1775088205]
-transform = Transform3D(0.8800245, 0.09368449, 0.46559608, -0.45195916, 0.46638566, 0.76040584, -0.14590918, -0.8796063, 0.4527724, 90, 150, 90)
-light_indirect_energy = 0.0
-light_size = 1.0
-shadow_enabled = true
-spot_range = 696.725
-spot_attenuation = 0.0
-spot_angle = 180.0
-
-[node name="DirectionalLight3D2" type="SpotLight3D" parent="." unique_id=1829851297]
-transform = Transform3D(0.20334989, 0.88385856, -0.42123973, -0.45195934, 0.46638578, 0.760406, 0.8685515, 0.03575483, 0.49430755, -90, 150, 90)
-light_indirect_energy = 0.0
-light_size = 1.0
-shadow_enabled = true
-spot_range = 696.725
-spot_attenuation = 0.0
-spot_angle = 180.0
-
-[node name="DirectionalLight3D3" type="SpotLight3D" parent="." unique_id=1776305434]
-transform = Transform3D(-0.88354003, 0.2677155, -0.38429874, -0.34941226, 0.16961111, 0.92148966, 0.3118784, 0.94845164, -0.05631511, -90, 150, -90)
-light_indirect_energy = 0.0
-light_size = 1.0
-shadow_enabled = true
-spot_range = 696.725
-spot_attenuation = 0.0
-spot_angle = 180.0
-
-[node name="DirectionalLight3D4" type="SpotLight3D" parent="." unique_id=1351185041]
-transform = Transform3D(-0.89153683, -0.452886, 0.0074985716, -0.054514214, 0.12372023, 0.9908186, -0.4496556, 0.88294256, -0.13498986, 90, 150, -90)
-light_indirect_energy = 0.0
-light_size = 1.0
-shadow_enabled = true
-spot_range = 696.725
-spot_attenuation = 0.0
-spot_angle = 180.0
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1303653192]
 
 [node name="UI" parent="CanvasLayer" unique_id=1766121686 instance=ExtResource("1_7ddre")]
@@ -974,29 +938,67 @@ script = ExtResource("7_wtsjf")
 
 [node name="SpawnTimer" type="Timer" parent="TimerSpawner" unique_id=1221162244]
 
-[node name="VoidBottom" type="MeshInstance3D" parent="." unique_id=1665378882]
+[node name="Map" type="Node3D" parent="." unique_id=402318081]
+
+[node name="VoidBottom" type="MeshInstance3D" parent="Map" unique_id=1665378882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 mesh = SubResource("PlaneMesh_sar82")
 
-[node name="VoidTop" type="MeshInstance3D" parent="." unique_id=1120182948]
+[node name="VoidTop" type="MeshInstance3D" parent="Map" unique_id=1120182948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 190, 0)
 mesh = SubResource("PlaneMesh_sar82")
 
-[node name="VoidForward" type="MeshInstance3D" parent="." unique_id=1862568867]
+[node name="VoidForward" type="MeshInstance3D" parent="Map" unique_id=1862568867]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 95, 100)
 mesh = SubResource("PlaneMesh_sar82")
 
-[node name="VoidBackward" type="MeshInstance3D" parent="." unique_id=1777274446]
+[node name="VoidBackward" type="MeshInstance3D" parent="Map" unique_id=1777274446]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 95, -100)
 mesh = SubResource("PlaneMesh_sar82")
 
-[node name="VoidRight" type="MeshInstance3D" parent="." unique_id=1133785718]
+[node name="VoidRight" type="MeshInstance3D" parent="Map" unique_id=1133785718]
 transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -100, 95, 0)
 mesh = SubResource("PlaneMesh_sar82")
 
-[node name="VoidLeft" type="MeshInstance3D" parent="." unique_id=2090951766]
+[node name="VoidLeft" type="MeshInstance3D" parent="Map" unique_id=2090951766]
 transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 100, 95, 0)
 mesh = SubResource("PlaneMesh_sar82")
+
+[node name="DirectionalLight3D" type="SpotLight3D" parent="Map" unique_id=1775088205]
+transform = Transform3D(0.8800247, 0.0936845, 0.46559623, -0.45195925, 0.46638575, 0.7604059, -0.1459092, -0.8796065, 0.45277253, 90, 150, 90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D2" type="SpotLight3D" parent="Map" unique_id=1829851297]
+transform = Transform3D(0.20334989, 0.88385856, -0.4212398, -0.45195934, 0.4663858, 0.7604059, 0.8685515, 0.035754792, 0.49430764, -90, 150, 90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D3" type="SpotLight3D" parent="Map" unique_id=1776305434]
+transform = Transform3D(-0.88354003, 0.2677155, -0.38429868, -0.34941226, 0.16961111, 0.92148966, 0.3118784, 0.94845164, -0.056315117, -90, 150, -90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D4" type="SpotLight3D" parent="Map" unique_id=1351185041]
+transform = Transform3D(-0.8915369, -0.452886, 0.0074985716, -0.054514218, 0.12372023, 0.9908186, -0.44965562, 0.88294256, -0.13498987, 90, 150, -90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
 
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="FloorPanelManager/RoundTimer" to="FloorPanelManager" method="_on_round_timer_timeout"]
