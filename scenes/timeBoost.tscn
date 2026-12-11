@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://s2k2jl3bpkuh"]
 
+[ext_resource type="Script" uid="uid://xh74idg5te8j" path="res://scripts/time_boost.gd" id="1_7o57b"]
 [ext_resource type="ArrayMesh" uid="uid://bg0ah54w631w2" path="res://assets/zaman.obj" id="1_b8ail"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sar82"]
-radius = 0.758954
+radius = 1.1539598
 
-[node name="TimeBoost" type="MeshInstance3D" unique_id=1129887027]
+[node name="TimeBoost" type="Area3D" unique_id=1548402832]
+script = ExtResource("1_7o57b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1241872902]
+shape = SubResource("SphereShape3D_sar82")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1129887027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 mesh = ExtResource("1_b8ail")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=754654549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1241872902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
-shape = SubResource("SphereShape3D_sar82")
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
