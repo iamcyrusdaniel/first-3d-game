@@ -45,6 +45,10 @@ func _ready() -> void:
 	print("Player Initialized")
 	originalSpeed = speed
 	original_jump_velocity = jump_velocity
+	
+	GameManager.on_round_started.connect(func():
+		invincible_timer.start()
+		invicible = true)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -88,6 +92,7 @@ func _process(delta: float) -> void:
 		coyote_timer.start()
 
 func movement(delta):
+	print(abs(velocity))
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
 	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
@@ -96,7 +101,8 @@ func movement(delta):
 	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc)
 	
 	if direction != Vector2.ZERO:
-		#$Body.look_at(Vector3())
+		$Body.look_at(global_position+Vector3(direction.x, 0, direction.y))
+		$Body.rotation.y += head.rotation.y
 		if sprint_time.is_stopped() and speed == init_speed:
 			sprint_time.start()
 		sprint_period.stop()
