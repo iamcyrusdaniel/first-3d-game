@@ -9,10 +9,8 @@ signal on_event_started
 
 @export var tileCount = 40
 
-@export var round_time = 30 # In seconds
-
 func _ready() -> void:
-	round_timer.wait_time = round_time
+	round_timer.wait_time = GameManager.round_time
 	round_timer.start()
 	GameManager.on_round_started.emit()
 	await get_tree().create_timer(3).timeout
@@ -36,11 +34,15 @@ func _on_round_timer_timeout() -> void:
 		#panel.cancel_drop()
 	GameManager.on_round_ended.emit()
 	await get_tree().create_timer(3).timeout
-	round_timer.start()
+	round_timer.start(GameManager.round_time)
 	GameManager.on_round_started.emit()
 	await get_tree().create_timer(1).timeout
 	timer.timeout.emit()
 	timer.start()
 
 func increase_time(addition):
-	round_timer.time_left += addition
+	if round_timer.time_left + addition <= 0:
+		round_timer.stop()
+		round_timer.timeout.emit()
+		return
+	round_timer.start(round_timer.time_left + addition)
