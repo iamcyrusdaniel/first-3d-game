@@ -11,7 +11,11 @@ var rotationThreshold = 0.5
 @onready var spring_arm = $Head/SpringArm3D
 @onready var camera = $Head/SpringArm3D/Camera3D
 @onready var self_body = $Body
-@onready var sprint_particles = $SprintParticles
+@onready var emitting = false
+var emitAllowed = true
+@onready var sprintParticle = $SprintParticle
+@onready var particleTimer = $ParticleTimer
+@export var particleTarget:Node3D
 
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBuffer
@@ -65,7 +69,14 @@ func _process(delta: float) -> void:
 		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
 	else:
 		can_die = true
-	
+	if emitting and emitAllowed:
+		var particle = sprintParticle.duplicate()
+		particle.global_position = global_position
+		particleTarget.add_child(particle)
+		particle.start_despawning()
+		emitAllowed = false
+		particleTimer.start()
+
 	if Input.is_action_pressed("jump"):
 		jump_buffer_timer.start()
 	if not jump_buffer_timer.is_stopped() and (is_on_floor() or not coyote_timer.is_stopped()):
@@ -92,7 +103,6 @@ func _process(delta: float) -> void:
 		coyote_timer.start()
 
 func movement(delta):
-	print(abs(velocity))
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
 	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
@@ -120,10 +130,10 @@ func jump():
 
 func _on_sprint_time_timeout() -> void:
 	speed = sprinting_speed
-	sprint_particles.emitting = true
+	emitting = true
 func _on_sprint_period_timeout() -> void:
 	speed = init_speed
-	sprint_particles.emitting = false
+	emitting = false
 
 func die() -> void:
 	if can_die:
@@ -143,3 +153,7 @@ func activateRagdoll(time):
 
 func _on_invincible_timer_timeout() -> void:
 	invicible = false
+
+
+func _on_particle_timer_timeout() -> void:
+	emitAllowed = true

@@ -39,9 +39,10 @@ environment = SubResource("Environment_nd71p")
 
 [node name="UI" parent="CanvasLayer" unique_id=1766121686 instance=ExtResource("1_7ddre")]
 
-[node name="Player" parent="." unique_id=806077150 instance=ExtResource("1_g7g4h")]
+[node name="Player" parent="." unique_id=806077150 node_paths=PackedStringArray("particleTarget") instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3324733, 0.84092546, 2.0193982)
+particleTarget = NodePath("..")
 
 [node name="Ghost" parent="." unique_id=1952914327 node_paths=PackedStringArray("target") instance=ExtResource("2_7ddre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.737923, 2.624715, 6.6231537)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://be8qbmt0fe144"]
 
 [ext_resource type="Script" uid="uid://c1vktin3ti43r" path="res://scripts/playerScript.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c55p7glncxaku" path="res://scripts/sprint_particle.gd" id="2_g2els"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
 
@@ -9,19 +10,12 @@
 [sub_resource type="BoxMesh" id="BoxMesh_p7o00"]
 size = Vector3(0.8154297, 0.52685547, 0.3564453)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hxrvi"]
-direction = Vector3(0, 0, 0)
-spread = 0.0
-gravity = Vector3(0, 0, 0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3xc6"]
+transparency = 1
+albedo_color = Color(0.1254902, 0.42352942, 0.56078434, 0.39215687)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2els"]
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3vyb7"]
-material = SubResource("StandardMaterial3D_g2els")
-size = Vector3(1, 0.01, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_rnaij"]
+material = SubResource("StandardMaterial3D_h3xc6")
 
 [node name="Player" type="CharacterBody3D" unique_id=1952914327 groups=["Player"]]
 floor_constant_speed = true
@@ -31,6 +25,9 @@ speed = 40.0
 sprinting_speed = 70.0
 jump_velocity = 15.0
 health = 3
+
+[node name="ParticleTimer" type="Timer" parent="." unique_id=871092721]
+wait_time = 0.030000000000000002
 
 [node name="RagdollTimer" type="Timer" parent="." unique_id=1588722933]
 
@@ -66,14 +63,13 @@ mesh = SubResource("CapsuleMesh_p7o00")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45886135, -0.33603507)
 mesh = SubResource("BoxMesh_p7o00")
 
-[node name="SprintParticles" type="GPUParticles3D" parent="Body" unique_id=692659]
-emitting = false
-amount = 16
-lifetime = 0.52
-interpolate = false
-trail_lifetime = 0.2
-process_material = SubResource("ParticleProcessMaterial_hxrvi")
-draw_pass_1 = SubResource("BoxMesh_3vyb7")
+[node name="SprintParticle" type="MeshInstance3D" parent="." unique_id=325806101]
+visible = false
+mesh = SubResource("BoxMesh_rnaij")
+script = ExtResource("2_g2els")
+
+[node name="DespawnTimer" type="Timer" parent="SprintParticle" unique_id=1052181532]
+wait_time = 0.5
 
 [node name="Head" type="Node3D" parent="." unique_id=512976613]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -86,6 +82,8 @@ spring_length = 3.2
 transform = Transform3D(1.0000001, 0, -5.960465e-08, 0, 1, 0, 5.9604645e-08, 0, 1, 0, 0, 0)
 fov = 80.0
 
+[connection signal="timeout" from="ParticleTimer" to="." method="_on_particle_timer_timeout"]
 [connection signal="timeout" from="SprintTime" to="." method="_on_sprint_time_timeout"]
 [connection signal="timeout" from="SprintPeriod" to="." method="_on_sprint_period_timeout"]
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
+[connection signal="timeout" from="SprintParticle/DespawnTimer" to="SprintParticle" method="_on_despawn_timer_timeout"]
