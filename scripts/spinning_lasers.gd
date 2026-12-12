@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 
 func throwPlayer(collider):
 	if not GameManager.round_in_progress: return
-	if collider.is_in_group("Player") and !collider.ragdoll and !collider.invicible:
+	if collider.is_in_group("Player") and !collider.ragdoll and !collider.invincible:
 		collider.velocity = Vector3(randf_range(-20, 20), randf_range(10, 20), randf_range(-20, 20))
 		collider.angularVelocity = Vector3(randf_range(0, 50), randf_range(0, 50), randf_range(0, 50))
 		collider.activateRagdoll(2)

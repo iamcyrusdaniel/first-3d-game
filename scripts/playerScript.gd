@@ -25,7 +25,7 @@ var emitAllowed = true
 @onready var sprint_time = $SprintTime
 @onready var sprint_period = $SprintPeriod
 
-@export var invicible := false
+@export var invincible := false
 
 @export_range(0,100, 1) var speed:float = 0.0
 @export_range(0,100, 1) var sprinting_speed:float = 0.0
@@ -52,7 +52,7 @@ func _ready() -> void:
 	
 	GameManager.on_round_started.connect(func():
 		invincible_timer.start()
-		invicible = true)
+		invincible = true)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -148,11 +148,11 @@ func activateRagdoll(time):
 	ragdollTimer.stop()
 	ragdoll = false
 	invincible_timer.start()
-	invicible = true
+	invincible = true
 	position.y += 1
 
 func _on_invincible_timer_timeout() -> void:
-	invicible = false
+	invincible = false
 
 
 func _on_particle_timer_timeout() -> void:
