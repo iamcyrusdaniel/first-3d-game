@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ThreatStats" format=3 uid="uid://cv2014bvkiqno"]
+
+[ext_resource type="Script" uid="uid://1hlvhbp42mfg" path="res://resources/managers/threat_stats.gd" id="1_65mxp"]
+[ext_resource type="PackedScene" uid="uid://dey5qt84lq6ru" path="res://scenes/Ghost.tscn" id="1_eqhpu"]
+
+[resource]
+script = ExtResource("1_65mxp")
+name = "Ghost"
+spawning_position = Vector3(0, 8, 0)
+scene = ExtResource("1_eqhpu")
+metadata/_custom_type_script = "uid://1hlvhbp42mfg"
