@@ -11,7 +11,7 @@ var rotationThreshold = 0.5
 @onready var spring_arm = $Head/SpringArm3D
 @onready var camera = $Head/SpringArm3D/Camera3D
 @onready var self_body = $Body
-@onready var sprint_particles = $SprintParticles
+@onready var sprint_particles = $Body/SprintParticles
 
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBuffer
@@ -62,7 +62,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if not is_on_floor():
-		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
+		velocity.y += get_gravity().y*delta*4*(1.5 if velocity.y < 0 else 1.0)
 	else:
 		can_die = true
 	
@@ -92,7 +92,6 @@ func _process(delta: float) -> void:
 		coyote_timer.start()
 
 func movement(delta):
-	print(abs(velocity))
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
 	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
