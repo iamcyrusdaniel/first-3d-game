@@ -13,8 +13,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	print(body)
-	print(player)
 	if body == player:
 		if !body.ragdoll and !body.invincible:
 			body.velocity = Vector3(randf_range(-15, 15), randf_range(25, 45), randf_range(-15, 15))
