@@ -23,10 +23,10 @@ func movement(delta):
 	velocity = global_position.direction_to(target.global_position) * speed * delta
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body == target and active:
+	print(body, target)
+	if body == target:
 		collider.collision_mask = 0
 		collision_mask = 0
-		active = false
 		if !body.ragdoll and !body.invincible:
 			body.velocity = Vector3(randf_range(-15, 15), randf_range(15, 35), randf_range(-15, 15))
 			body.angularVelocity = Vector3(randf_range(20, 60), randf_range(20, 60), randf_range(0, 50))
@@ -41,6 +41,5 @@ func respawn():
 	visible = true
 	collisionDelay.start()
 	await collisionDelay.timeout
-	active = true
 	collider.collision_mask = 1
 	collision_mask = 1

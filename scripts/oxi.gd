@@ -13,12 +13,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
+	print(body)
+	print(player)
 	if body == player:
-		collider.collision_mask = 0
-		collision_mask = 0
 		if !body.ragdoll and !body.invincible:
-			body.velocity = Vector3(randf_range(-15, 15), randf_range(15, 35), randf_range(-15, 15))
-			body.angularVelocity = Vector3(randf_range(20, 60), randf_range(20, 60), randf_range(0, 50))
+			body.velocity = Vector3(randf_range(-15, 15), randf_range(25, 45), randf_range(-15, 15))
+			body.angularVelocity = Vector3(randf_range(20, 40), randf_range(20, 40), randf_range(20, 40))
 			body.activateRagdoll(2)
 
 func _on_target_timer_timeout() -> void:
