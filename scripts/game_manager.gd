@@ -5,9 +5,18 @@ signal on_panels_dropped
 signal on_round_started
 signal on_round_ended
 
+static var threat_resources:Array[String] = []
+static var threats_spawned = []
+
+static var round_number:int = 1
 static var round_in_progress:bool = true
 static var round_time:int = 30
 
+func _init() -> void:
+	var files = DirAccess.get_files_at("res://resources/data")
+	for file in files:
+		threat_resources.append("res://resources/data/"+file)
+	print(threat_resources)
 func _ready() -> void:
 	on_round_started.connect(func():
 		round_in_progress = true)
