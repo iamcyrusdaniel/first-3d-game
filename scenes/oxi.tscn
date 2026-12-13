@@ -33,6 +33,7 @@ shape = SubResource("SphereShape3D_pfrxy")
 
 [node name="forwardTrail" type="MeshInstance3D" parent="." unique_id=398025812]
 transform = Transform3D(1, 0, 0, 0, -1.3113416e-07, -1, 0, 3, -4.371139e-08, 0, 0, -22.537243)
+visible = false
 mesh = SubResource("CylinderMesh_lani5")
 
 [node name="TargetTimer" type="Timer" parent="." unique_id=1959019583]
