@@ -52,6 +52,7 @@ func _ready() -> void:
 	GameManager.on_round_started.connect(func():
 		invincible_timer.start()
 		invincible = true)
+	print("Player Initialized")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -70,8 +71,8 @@ func _process(delta: float) -> void:
 		can_die = true
 	if emitting and emitAllowed:
 		var particle = sprintParticle.duplicate()
-		particle.global_position = global_position
 		particleTarget.add_child(particle)
+		particle.global_position = global_position
 		particle.start_despawning()
 		emitAllowed = false
 		particleTimer.start()
@@ -103,13 +104,13 @@ func _process(delta: float) -> void:
 
 func movement(delta):
 	var direction = Input.get_vector("left", "right", "up", "down")
-	var dir = (head.transform.basis * Vector3(direction.x, 0.0, direction.y)).normalized()
+	var dir = (Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, head.global_rotation.y))
 	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
 	var target_acc = 0.12 if ragdoll else 1.0
-	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc)
-	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc)
+	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc*50*delta)
+	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc*50*delta)
 	
-	if direction != Vector2.ZERO:
+	if direction != Vector2.ZERO and not ragdoll:
 		$Body.look_at(global_position+Vector3(direction.x, 0, direction.y))
 		$Body.rotation.y += head.rotation.y
 		if sprint_time.is_stopped() and speed == init_speed:
@@ -152,7 +153,6 @@ func activateRagdoll(time):
 
 func _on_invincible_timer_timeout() -> void:
 	invincible = false
-
 
 func _on_particle_timer_timeout() -> void:
 	emitAllowed = true

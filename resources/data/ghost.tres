@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_65mxp")
 name = "Ghost"
+description = "Don't stop moving!"
 spawning_position = Vector3(0, 8, 0)
 scene = ExtResource("1_eqhpu")
 metadata/_custom_type_script = "uid://1hlvhbp42mfg"

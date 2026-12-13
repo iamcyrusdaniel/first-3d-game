@@ -7,13 +7,13 @@ var active = true
 
 @export var target:Node3D
 
-@export_range(0,100, 1) var speed:float = 0.0
+@export var speed:float = 0.0
 
 func _ready() -> void:
 	respawn()
 
 func _process(delta: float) -> void:
-	speed = target.speed * 5
+	speed = target.speed * 5 * (1.0 if GameManager.round_in_progress else 0.0)
 	
 	movement(delta)
 	move_and_slide()

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://c1vktin3ti43r" path="res://scripts/playerScript.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://c55p7glncxaku" path="res://scripts/sprint_particle.gd" id="2_g2els"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sar82"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_bo3t2"]
+size = Vector3(1, 2, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_p7o00"]
 
@@ -18,8 +19,8 @@ albedo_color = Color(0.1254902, 0.42352942, 0.56078434, 0.39215687)
 material = SubResource("StandardMaterial3D_h3xc6")
 
 [node name="Player" type="CharacterBody3D" unique_id=1952914327 groups=["Player"]]
+floor_stop_on_slope = false
 floor_constant_speed = true
-safe_margin = 0.1
 script = ExtResource("1_3vyb7")
 speed = 40.0
 sprinting_speed = 70.0
@@ -27,7 +28,7 @@ jump_velocity = 15.0
 health = 3
 
 [node name="ParticleTimer" type="Timer" parent="." unique_id=871092721]
-wait_time = 0.030000000000000002
+wait_time = 0.03
 
 [node name="RagdollTimer" type="Timer" parent="." unique_id=1588722933]
 
@@ -54,7 +55,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2124551791]
-shape = SubResource("CapsuleShape3D_sar82")
+shape = SubResource("BoxShape3D_bo3t2")
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1792210327]
 mesh = SubResource("CapsuleMesh_p7o00")
