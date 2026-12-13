@@ -66,7 +66,7 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if not is_on_floor():
-		velocity += get_gravity()*delta*4*(1.5 if velocity.y < 0 else 1.0)
+		velocity.y += get_gravity().y*delta*4*(1.5 if velocity.y < 0 else 1.0)
 	else:
 		can_die = true
 	if emitting and emitAllowed:

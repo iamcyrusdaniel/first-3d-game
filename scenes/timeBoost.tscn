@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xh74idg5te8j" path="res://scripts/time_boost.gd" id="1_7o57b"]
 [ext_resource type="ArrayMesh" uid="uid://bg0ah54w631w2" path="res://assets/zaman.obj" id="1_b8ail"]
+[ext_resource type="Texture2D" uid="uid://bptjl0gtme88x" path="res://assets/effects/WhiteCircleTM.png" id="3_qvba0"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sar82"]
 radius = 1.1539598
@@ -15,5 +16,12 @@ shape = SubResource("SphereShape3D_sar82")
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1129887027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 mesh = ExtResource("1_b8ail")
+
+[node name="BillboardSprite" type="Sprite3D" parent="." unique_id=672025961]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0, 0, 0)
+modulate = Color(1, 0.7607843, 0, 1)
+billboard = 1
+render_priority = 20
+texture = ExtResource("3_qvba0")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
