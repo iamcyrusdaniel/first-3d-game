@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_4qmf2")
 name = "Spinning Lasers"
+description = "JUMP! JUMP! JUMP!"
 spawning_position = Vector3(0, 1, 0)
 scene = ExtResource("1_0sq6p")
 metadata/_custom_type_script = "uid://1hlvhbp42mfg"
