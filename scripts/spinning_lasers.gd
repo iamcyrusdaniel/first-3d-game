@@ -7,6 +7,9 @@ extends Node3D
 @export_range(-100,100, 1) var speed:float = 1
 
 func _ready() -> void:
+	speed = floor(randf_range(-2,2)*10)/10
+	while speed == 0:
+		speed = floor(randf_range(-2,2)*10)/10
 	GameManager.on_round_ended.connect(func():
 		axis.visible = false)
 	GameManager.on_round_started.connect(func():
