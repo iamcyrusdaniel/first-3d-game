@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqv0uhnji3pus" path="res://scripts/UserInterface/ui.gd" id="1_4xap3"]
 [ext_resource type="Texture2D" uid="uid://wqtv08sdoftn" path="res://assets/ui/Heart.png" id="2_lqsis"]
+[ext_resource type="Script" uid="uid://bk0hpd11jbdga" path="res://scripts/UserInterface/threat_announcement.gd" id="3_lqsis"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
 bg_color = Color(0, 0, 0, 0.25490198)
@@ -10,6 +11,41 @@ expand_margin_right = 8.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_pj23d"]
 font_size = 37
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p7o00"]
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ki4s3"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 0.5529412)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pj23d"]
+material = SubResource("StandardMaterial3D_ki4s3")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 120.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p7o00"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hx2ew"]
+radius = 2.0
+height = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_wew43"]
+font_size = 48
+outline_size = 28
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dwuml"]
+font_size = 32
+outline_size = 28
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lqsis"]
+font_size = 78
+font_color = Color(1, 0, 0, 1)
+outline_size = 34
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_p7o00"]
 font_size = 100
@@ -61,6 +97,126 @@ layout_mode = 2
 size_flags_vertical = 1
 text = "99"
 label_settings = SubResource("LabelSettings_pj23d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Container" type="Control" parent="." unique_id=154626626]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 318.0
+offset_top = 104.0
+offset_right = -318.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 600)
+script = ExtResource("3_lqsis")
+
+[node name="TextureRect" type="SubViewportContainer" parent="Container" unique_id=1785044357]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="Container/TextureRect" unique_id=7849203]
+transparent_bg = true
+
+[node name="Camera3D" type="Camera3D" parent="Container/TextureRect/SubViewport" unique_id=1852111837]
+transform = Transform3D(0.7523132, -0.28880137, 0.5921306, 1.7854774e-08, 0.8987941, 0.43837112, -0.6588056, -0.32979238, 0.67617464, -10898.961, 1.287679, 1.9166782)
+fov = 51.794193
+
+[node name="Threats" type="Node3D" parent="Container/TextureRect/SubViewport" unique_id=1304421438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10900.42, 0, 0)
+
+[node name="Spinning Lasers" type="Node3D" parent="Container/TextureRect/SubViewport/Threats" unique_id=1789078625]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Container/TextureRect/SubViewport/Threats/Spinning Lasers" unique_id=2111571938]
+mesh = SubResource("CylinderMesh_p7o00")
+
+[node name="Axis" type="Node3D" parent="Container/TextureRect/SubViewport/Threats/Spinning Lasers" unique_id=1095317762]
+
+[node name="RayCast3D" type="RayCast3D" parent="Container/TextureRect/SubViewport/Threats/Spinning Lasers/Axis" unique_id=1001117370]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.34141445, 0)
+target_position = Vector3(0, 0, 60)
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="RayCast3D2" type="RayCast3D" parent="Container/TextureRect/SubViewport/Threats/Spinning Lasers/Axis" unique_id=1962632964]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.34141445, 0)
+target_position = Vector3(0, 0, -60)
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Container/TextureRect/SubViewport/Threats/Spinning Lasers/Axis" unique_id=1749062774]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pj23d")
+
+[node name="Ghost" type="MeshInstance3D" parent="Container/TextureRect/SubViewport/Threats" unique_id=1792210327]
+visible = false
+mesh = SubResource("CapsuleMesh_p7o00")
+
+[node name="Oxi" type="MeshInstance3D" parent="Container/TextureRect/SubViewport/Threats" unique_id=1412332936]
+transform = Transform3D(0.48008907, 0, 0, 0, 0.48008907, 0, 0, 0, 0.48008907, 0, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_hx2ew")
+
+[node name="name" type="Label" parent="Container" unique_id=1211444404]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Threat Name Here"
+label_settings = SubResource("LabelSettings_wew43")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Container" unique_id=2101623752]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -44.0
+offset_right = 128.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Threat Description Here"
+label_settings = SubResource("LabelSettings_dwuml")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Container" unique_id=92190815]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -451.0
+offset_bottom = -331.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "THREAT INCOMING"
+label_settings = SubResource("LabelSettings_lqsis")
 horizontal_alignment = 1
 vertical_alignment = 1
 
