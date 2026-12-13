@@ -52,7 +52,6 @@ func _ready() -> void:
 	GameManager.on_round_started.connect(func():
 		invincible_timer.start()
 		invincible = true)
-	print("Player Initialized")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
