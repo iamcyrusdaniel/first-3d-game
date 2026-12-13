@@ -20,6 +20,10 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 			body.activateRagdoll(2)
 
 func _on_target_timer_timeout() -> void:
+	if not GameManager.round_in_progress:
+		forwardTrail.visible = false
+		dashTimer.stop()
+		return
 	target = player.global_position
 	look_at(target)
 	forwardTrail.visible = true
