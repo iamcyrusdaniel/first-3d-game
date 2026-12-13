@@ -1,23 +1,28 @@
 extends CharacterBody3D
 
+@onready var level:int
 @onready var collider = $Area3D
 @onready var forwardTrail = $forwardTrail
 @onready var targetTimer = $TargetTimer
 @onready var dashTimer = $DashTimer
-@onready var target
+var target
 @export var player:Node3D
-var speed = 200
+var verticalThrowPowers = [10, 15, 20, 25]
+var throwPowers = [10, 12, 15, 30]
+var ragdollTimes = [2, 2, 2.5, 3]
+var speed = [200, 400, 600, 600]
+var lerpWeight = [4, 8, 12, 12]
 
 func _physics_process(delta: float) -> void:
-	velocity = lerp(velocity, Vector3.ZERO, 4.0 * delta)
+	velocity = lerp(velocity, Vector3.ZERO, lerpWeight[level] * delta)
 	move_and_slide()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == player:
 		if !body.ragdoll and !body.invincible and (abs(velocity[0]) > 50 or abs(velocity[1]) > 50 or abs(velocity[2]) > 50):
-			body.velocity = Vector3(randf_range(-15, 15), randf_range(25, 45), randf_range(-15, 15))
+			body.velocity = Vector3(randf_range(-throwPowers[level], throwPowers[level]), randf_range(verticalThrowPowers[level], verticalThrowPowers[level]), randf_range(-throwPowers[level], throwPowers[level]))
 			body.angularVelocity = Vector3(randf_range(20, 40), randf_range(20, 40), randf_range(20, 40))
-			body.activateRagdoll(2)
+			body.activateRagdoll(ragdollTimes[level])
 
 func _on_target_timer_timeout() -> void:
 	if not GameManager.round_in_progress:
@@ -30,5 +35,5 @@ func _on_target_timer_timeout() -> void:
 	dashTimer.start()
 
 func _on_dash_timer_timeout() -> void:
-	velocity = global_position.direction_to(target) * speed
+	velocity = global_position.direction_to(target) * speed[level]
 	forwardTrail.visible = false

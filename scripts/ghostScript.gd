@@ -4,16 +4,19 @@ extends CharacterBody3D
 @onready var respawnTimer = $RespawnTimer
 @onready var collisionDelay = $CollisionDelay
 var active = true
-
+var level = 1
+var verticalThrowPowers = [10, 15, 20, 25]
+var throwPowers = [10, 12, 15, 30]
+var ragdollTimes = [1, 1.25, 1.5, 1.75]
+var speed = [0.3, 0.4, 0.5, 0.7]
+var respawnTimes = [5, 4, 3, 2]
 @export var target:Node3D
-
-@export var speed:float = 0.0
 
 func _ready() -> void:
 	respawn()
 
 func _process(delta: float) -> void:
-	speed = target.speed * 5 * (1.0 if GameManager.round_in_progress else 0.0)
+	speed = target.speed * 5 * (speed[level] if GameManager.round_in_progress else 0.0)
 	
 	movement(delta)
 	move_and_slide()
@@ -25,12 +28,13 @@ func movement(delta):
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == target:
 		if !body.ragdoll and !body.invincible:
-			body.velocity = Vector3(randf_range(-15, 15), randf_range(15, 35), randf_range(-15, 15))
+			body.velocity = Vector3(randf_range(-throwPowers[level], throwPowers[level]), randf_range(-verticalThrowPowers[level], verticalThrowPowers[level]), randf_range(-throwPowers[level], throwPowers[level]))
 			body.angularVelocity = Vector3(randf_range(20, 60), randf_range(20, 60), randf_range(0, 50))
-			body.activateRagdoll(2)
+			body.activateRagdoll(ragdollTimes[level])
 			visible = false
 			collider.collision_mask = 0
 			collision_mask = 0
+			respawnTimer.wait_time = respawnTimes[level]
 			respawnTimer.start()
 
 func _on_respawn_timer_timeout() -> void:
