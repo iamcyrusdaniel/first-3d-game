@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == player:
-		if !body.ragdoll and !body.invincible:
+		if !body.ragdoll and !body.invincible and (abs(velocity[0]) > 50 or abs(velocity[1]) > 50 or abs(velocity[2]) > 50):
 			body.velocity = Vector3(randf_range(-15, 15), randf_range(25, 45), randf_range(-15, 15))
 			body.angularVelocity = Vector3(randf_range(20, 40), randf_range(20, 40), randf_range(20, 40))
 			body.activateRagdoll(2)
