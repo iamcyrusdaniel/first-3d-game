@@ -16,8 +16,8 @@ albedo_texture = ExtResource("2_nod5s")
 [sub_resource type="PlaneMesh" id="PlaneMesh_ki4s3"]
 material = SubResource("StandardMaterial3D_b5cpy")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3smg6"]
-size = Vector3(2.1, 0.001, 2.1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_nod5s"]
+size = Vector3(2, 0.1799375, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl7h"]
 transparency = 4
@@ -48,9 +48,8 @@ wait_time = 2.5
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1892409913]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1159634640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
-shape = SubResource("BoxShape3D_3smg6")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=755072804]
+shape = SubResource("BoxShape3D_nod5s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1263023902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.091, 0)
