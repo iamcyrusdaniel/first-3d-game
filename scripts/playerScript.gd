@@ -71,8 +71,8 @@ func _process(delta: float) -> void:
 		can_die = true
 	if emitting and emitAllowed:
 		var particle = sprintParticle.duplicate()
-		particle.global_position = global_position
 		particleTarget.add_child(particle)
+		particle.global_position = global_position
 		particle.start_despawning()
 		emitAllowed = false
 		particleTimer.start()
@@ -107,8 +107,8 @@ func movement(delta):
 	var dir = (Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, head.global_rotation.y))
 	var target_speed = speed*10*(0.0 if ragdoll else 1.0)
 	var target_acc = 0.12 if ragdoll else 1.0
-	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc)
-	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc)
+	velocity.x = move_toward(velocity.x, dir.x*delta*target_speed, target_acc*50*delta)
+	velocity.z = move_toward(velocity.z,dir.z*delta*target_speed, target_acc*50*delta)
 	
 	if direction != Vector2.ZERO and not ragdoll:
 		$Body.look_at(global_position+Vector3(direction.x, 0, direction.y))
