@@ -46,7 +46,6 @@ var can_die = true
 func _ready() -> void:
 	init_speed = speed
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	print("Player Initialized")
 	originalSpeed = speed
 	original_jump_velocity = jump_velocity
 	

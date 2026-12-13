@@ -56,7 +56,6 @@ func new_threat(threat_name:String=""):
 	if threat_name:
 		threat = load("res://resources/data/%s.tres" % [threat_name])
 	if not threat:return
-	print("New Threat Created: "+threat.name)
 	var threat_object = threat.scene.instantiate()
 	threat_object.position = threat.spawning_position
 	if "target" in threat_object:

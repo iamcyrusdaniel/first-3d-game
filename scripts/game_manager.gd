@@ -16,7 +16,6 @@ func _init() -> void:
 	var files = DirAccess.get_files_at("res://resources/data")
 	for file in files:
 		threat_resources.append("res://resources/data/"+file)
-	print(threat_resources)
 func _ready() -> void:
 	on_round_started.connect(func():
 		round_in_progress = true)

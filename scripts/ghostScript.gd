@@ -23,7 +23,6 @@ func movement(delta):
 	velocity = global_position.direction_to(target.global_position) * speed * delta
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	print(body, target)
 	if body == target:
 		if !body.ragdoll and !body.invincible:
 			body.velocity = Vector3(randf_range(-15, 15), randf_range(15, 35), randf_range(-15, 15))
