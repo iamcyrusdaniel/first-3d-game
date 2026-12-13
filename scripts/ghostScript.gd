@@ -7,7 +7,7 @@ var active = true
 
 @export var target:Node3D
 
-@export_range(0,100, 1) var speed:float = 0.0
+@export var speed:float = 0.0
 
 func _ready() -> void:
 	respawn()
@@ -23,7 +23,7 @@ func movement(delta):
 	velocity = global_position.direction_to(target.global_position) * speed * delta
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	print(body, target)
+	#print(body, target)
 	if body == target:
 		if !body.ragdoll and !body.invincible:
 			body.velocity = Vector3(randf_range(-15, 15), randf_range(15, 35), randf_range(-15, 15))
