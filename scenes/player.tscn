@@ -22,8 +22,8 @@ material = SubResource("StandardMaterial3D_h3xc6")
 floor_stop_on_slope = false
 floor_constant_speed = true
 script = ExtResource("1_3vyb7")
-speed = 40.0
-sprinting_speed = 70.0
+speed = 50.0
+sprinting_speed = 85.0
 jump_velocity = 15.0
 health = 3
 

@@ -52,6 +52,7 @@ func _ready() -> void:
 	GameManager.on_round_started.connect(func():
 		invincible_timer.start()
 		invincible = true)
+	print("Player Initialized")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -63,7 +64,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += get_gravity().y*delta*4*(1.5 if velocity.y < 0 else 1.0)
 	else:
