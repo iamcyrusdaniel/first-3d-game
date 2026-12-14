@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+var angularVelocity:Vector3
+@onready var cog = $oxi/Armature/Skeleton3D/Cog
 @onready var level:int
 @onready var collider = $Area3D
 @onready var forwardTrail = $forwardTrail
@@ -15,6 +17,8 @@ var lerpWeight = [4, 8, 12, 12]
 
 func _physics_process(delta: float) -> void:
 	velocity = lerp(velocity, Vector3.ZERO, lerpWeight[level] * delta)
+	cog.rotation += angularVelocity * delta
+	angularVelocity = angularVelocity.lerp(Vector3.ZERO, 2.0 * delta)
 	move_and_slide()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
@@ -36,4 +40,5 @@ func _on_target_timer_timeout() -> void:
 
 func _on_dash_timer_timeout() -> void:
 	velocity = global_position.direction_to(target) * speed[level]
+	angularVelocity = Vector3(randf_range(20, 40), randf_range(20, 40), randf_range(20, 40))
 	forwardTrail.visible = false
