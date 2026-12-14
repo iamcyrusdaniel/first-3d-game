@@ -11,7 +11,6 @@ var speed = [0.3, 0.4, 0.5, 0.7]
 var respawnTimes = [5, 4, 3, 2]
 
 func _ready() -> void:
-	while speed[level] == 0:
 	GameManager.on_round_ended.connect(func():
 		axis.visible = false)
 	GameManager.on_round_started.connect(func():
