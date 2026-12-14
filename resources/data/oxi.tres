@@ -7,6 +7,6 @@
 script = ExtResource("2_ueq7j")
 name = "Oxi"
 description = "Never run in a straight line."
-spawning_position = Vector3(0, 1, 0)
+spawning_position = Vector3(0, 8, 0)
 scene = ExtResource("1_gptki")
 metadata/_custom_type_script = "uid://1hlvhbp42mfg"
