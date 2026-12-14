@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://podl5i7o8win"]
 
 [ext_resource type="Script" uid="uid://bciqlx8bxd7lv" path="res://scripts/oxi.gd" id="1_vykrp"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_ki4s3"]
-radius = 2.0
-height = 4.0
+[ext_resource type="PackedScene" uid="uid://dyd45imfxa072" path="res://assets/oxi.fbx" id="2_pqnw3"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pfrxy"]
 radius = 2.5
@@ -23,8 +20,8 @@ height = 15.0
 [node name="Oxi" type="CharacterBody3D" unique_id=1086643911]
 script = ExtResource("1_vykrp")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=649352467]
-mesh = SubResource("SphereMesh_ki4s3")
+[node name="oxi" parent="." unique_id=597707391 instance=ExtResource("2_pqnw3")]
+transform = Transform3D(1.385, 0, 0, 0, 1.385, 0, 0, 0, 1.385, 0, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=159869983]
 
