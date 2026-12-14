@@ -12,18 +12,20 @@ var speed = [0.3, 0.4, 0.5, 0.7]
 var respawnTimes = [5, 4, 3, 2]
 @export var target:Node3D
 
+var move_speed = 0
+
 func _ready() -> void:
 	respawn()
 
 func _process(delta: float) -> void:
-	speed = target.speed * 5 * (speed[level] if GameManager.round_in_progress else 0.0)
+	move_speed = target.speed * 5 * (speed[level] if GameManager.round_in_progress else 0.0)
 	
 	movement(delta)
 	move_and_slide()
 
 func movement(delta):
 	look_at(target.global_position)
-	velocity = global_position.direction_to(target.global_position) * speed * delta
+	velocity = global_position.direction_to(target.global_position) * move_speed * delta
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == target:
