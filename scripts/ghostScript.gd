@@ -17,7 +17,7 @@ var move_speed = 0
 func _ready() -> void:
 	respawn()
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	move_speed = target.speed * 5 * (speed[level] if GameManager.round_in_progress else 0.0)
 	
 	movement(delta)
