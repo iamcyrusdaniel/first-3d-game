@@ -17,7 +17,7 @@ var lerpWeight = [4, 8, 12, 12]
 
 func _physics_process(delta: float) -> void:
 	velocity = lerp(velocity, Vector3.ZERO, lerpWeight[level] * delta)
-	cog.rotation += angularVelocity * delta
+	cog.rotation.y += velocity.length() * delta
 	angularVelocity = angularVelocity.lerp(Vector3.ZERO, 2.0 * delta)
 	move_and_slide()
 
