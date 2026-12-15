@@ -90,6 +90,7 @@ radius = 0.20947266
 height = 0.5561886
 
 [node name="Ghost" type="CharacterBody3D" unique_id=1952914327]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 collision_layer = 0
 collision_mask = 0
 axis_lock_angular_x = true
@@ -99,6 +100,7 @@ safe_margin = 0.1
 script = ExtResource("1_0rvn4")
 
 [node name="ghost" type="Node3D" parent="." unique_id=352091689]
+transform = Transform3D(-0.15, 0, 1.3113417e-08, 0, 0.15, 0, -1.3113417e-08, 0, -0.15, 0, -0.4123815, 0)
 
 [node name="Armature" type="Node3D" parent="ghost" unique_id=1309151810]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
@@ -130,6 +132,7 @@ skin = SubResource("Skin_f02os")
 skeleton = NodePath("..")
 
 [node name="Glasses" type="MeshInstance3D" parent="ghost/Armature/Skeleton3D" unique_id=1288000045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
 mesh = SubResource("ArrayMesh_i5q4b")
 skin = SubResource("Skin_f02os")
 skeleton = NodePath("..")
