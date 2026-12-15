@@ -63,6 +63,8 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event.is_action_pressed("dash"):
+		dash()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -156,3 +158,9 @@ func _on_invincible_timer_timeout() -> void:
 
 func _on_particle_timer_timeout() -> void:
 	emitAllowed = true
+
+func dash():
+	var direction = Input.get_vector("left", "right", "up", "down")
+	var dir = (Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, head.global_rotation.y))
+	velocity = 50 * dir
+	velocity.y = 20
