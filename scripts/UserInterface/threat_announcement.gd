@@ -2,7 +2,7 @@ extends Control
 
 @onready var label = $name
 @onready var descript = $Description
-@onready var threats = $TextureRect/SubViewport/Threats.get_children()
+@onready var threats = $Threats.get_children()
 
 func _ready() -> void:
 	visible = false

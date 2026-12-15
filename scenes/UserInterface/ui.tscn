@@ -98,66 +98,46 @@ grow_vertical = 2
 offset_transform_enabled = true
 script = ExtResource("3_lqsis")
 
-[node name="TextureRect" type="SubViewportContainer" parent="Container" unique_id=1785044357]
+[node name="Threats" type="Control" parent="Container" unique_id=167433425]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -256.0
-offset_right = 256.0
-offset_bottom = 256.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
 
-[node name="SubViewport" type="SubViewport" parent="Container/TextureRect" unique_id=7849203]
-transparent_bg = true
-handle_input_locally = false
-render_target_clear_mode = 1
-render_target_update_mode = 4
-
-[node name="Camera3D" type="Camera3D" parent="Container/TextureRect/SubViewport" unique_id=1852111837]
-transform = Transform3D(0.7523132, -0.28880137, 0.5921306, 1.7854774e-08, 0.8987941, 0.43837112, -0.6588056, -0.32979238, 0.67617464, -10898.961, 1.287679, 1.9166782)
-fov = 51.794193
-
-[node name="Threats" type="Node3D" parent="Container/TextureRect/SubViewport" unique_id=1304421438]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10900.42, 0, 0)
-
-[node name="Ghost" type="TextureRect" parent="Container/TextureRect/SubViewport/Threats" unique_id=758684155]
+[node name="Ghost" type="TextureRect" parent="Container/Threats" unique_id=758684155]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_7b8h7")
+stretch_mode = 6
 
-[node name="Oxi" type="TextureRect" parent="Container/TextureRect/SubViewport/Threats" unique_id=897456643]
+[node name="Oxi" type="TextureRect" parent="Container/Threats" unique_id=897456643]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_4vxit")
+stretch_mode = 6
 
-[node name="Spinning Lasers" type="TextureRect" parent="Container/TextureRect/SubViewport/Threats" unique_id=1258875866]
+[node name="Spinning Lasers" type="TextureRect" parent="Container/Threats" unique_id=1258875866]
 visible = false
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_88nlx")
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Container/TextureRect/SubViewport" unique_id=1896094891]
-transform = Transform3D(0.7523132, -0.28880137, 0.5921305, 1.7854772e-08, 0.89879405, 0.4383711, -0.6588056, -0.32979238, 0.6761746, -10898.961, 1.287679, 1.9166782)
-light_bake_mode = 0
+stretch_mode = 6
 
 [node name="name" type="Label" parent="Container" unique_id=1211444404]
 layout_mode = 1
