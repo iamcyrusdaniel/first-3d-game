@@ -6,4 +6,4 @@ class_name ThreatStats
 @export_multiline("Write description here...") var description:String
 
 @export var spawning_position:Vector3
-@export var scene:PackedScene
+@export_file() var scene:String

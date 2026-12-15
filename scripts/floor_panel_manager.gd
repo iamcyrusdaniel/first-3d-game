@@ -61,8 +61,8 @@ func new_threat(threat_name:ThreatStats=null):
 	var threat = load(GameManager.threat_resources[randi()%GameManager.threat_resources.size()])
 	if threat_name:
 		threat = threat_name
-	if not threat:return
-	var threat_object = threat.scene.instantiate()
+	if not threat: return
+	var threat_object = GameManager.threat_scenes[threat.resource_path].instantiate()
 	threat_object.position = threat.spawning_position
 	if "target" in threat_object:
 		threat_object.target = %Player
