@@ -1,6 +1,8 @@
 extends Node3D
 
 @onready var axis = $Axis
+@onready var laser_body = $Axis/LaserBody
+
 @onready var ray1 = $Axis/RayCast3D
 @onready var ray2 = $Axis/RayCast3D2
 var level = 1
@@ -12,9 +14,9 @@ var respawnTimes = [5, 4, 3, 2]
 
 func _ready() -> void:
 	GameManager.on_round_ended.connect(func():
-		axis.visible = false)
+		laser_body.visible = false)
 	GameManager.on_round_started.connect(func():
-		axis.visible = true
+		laser_body.visible = true
 		axis.rotation.y = 0)
 
 func _process(delta: float) -> void:
