@@ -79,6 +79,7 @@ func _physics_process(delta: float) -> void:
 		var particle = sprintParticle.duplicate()
 		particleTarget.add_child(particle)
 		particle.global_position = global_position
+		particle.global_position.y += 0.5
 		particle.start_despawning()
 		emitAllowed = false
 		particleTimer.start()
