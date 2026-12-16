@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="ThreatStats" format=3 uid="uid://bcdai8mgwq4c1"]
 
-[ext_resource type="PackedScene" uid="uid://cqi737ipryqbo" path="res://scenes/spinning_lasers.tscn" id="1_0sq6p"]
 [ext_resource type="Script" uid="uid://1hlvhbp42mfg" path="res://resources/managers/threat_stats.gd" id="1_4qmf2"]
 
 [resource]
 script = ExtResource("1_4qmf2")
 name = "Spinning Lasers"
 description = "JUMP! JUMP! JUMP!"
-spawning_position = Vector3(0, 1, 0)
-scene = ExtResource("1_0sq6p")
+spawning_position = Vector3(0, 0.6, 0)
+scene = "uid://cqi737ipryqbo"
 metadata/_custom_type_script = "uid://1hlvhbp42mfg"

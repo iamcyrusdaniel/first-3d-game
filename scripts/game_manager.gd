@@ -8,6 +8,7 @@ signal on_round_ended
 signal on_threat_announced(threat_name:String)
 
 static var threat_resources:Array[String] = []
+static var threat_scenes:Dictionary
 static var threats_spawned = []
 
 static var round_number:int = 1
@@ -18,7 +19,9 @@ func _init() -> void:
 	# Oh yeah
 	var files = DirAccess.get_files_at("res://resources/data")
 	for file in files:
-		threat_resources.append("res://resources/data/"+file)
+		var resource = "res://resources/data/"+file
+		threat_resources.append(resource)
+		threat_scenes[resource] = load(load(resource).scene)
 func _ready() -> void:
 	on_round_started.connect(func():
 		round_in_progress = true)
