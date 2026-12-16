@@ -84,6 +84,27 @@ label_settings = SubResource("LabelSettings_pj23d")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="GameTimer2" type="PanelContainer" parent="." unique_id=1299076142]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_top = 597.0
+offset_right = -8.0
+offset_bottom = 648.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
+
+[node name="Label" type="Label" parent="GameTimer2" unique_id=515589878]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Dash Ready!"
+label_settings = SubResource("LabelSettings_pj23d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Container" type="Control" parent="." unique_id=154626626]
 layout_mode = 1
 anchors_preset = 15

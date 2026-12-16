@@ -17,6 +17,10 @@ var emitAllowed = true
 @onready var particleTimer = $ParticleTimer
 @export var particleTarget:Node3D
 
+@onready var abilityTimer = $AbilityTimer
+
+var dashAllowed = true
+
 @onready var coyote_timer = $CoyoteTimer
 @onready var jump_buffer_timer = $JumpBuffer
 
@@ -160,7 +164,15 @@ func _on_particle_timer_timeout() -> void:
 	emitAllowed = true
 
 func dash():
-	var direction = Input.get_vector("left", "right", "up", "down")
-	var dir = (Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, head.global_rotation.y))
-	velocity = 50 * dir
-	velocity.y = 20
+	if dashAllowed:
+		var direction = Input.get_vector("left", "right", "up", "down")
+		var dir = (Vector3(direction.x, 0.0, direction.y).rotated(Vector3.UP, head.global_rotation.y))
+		velocity = 50 * dir
+		velocity.y = 20
+		if dir == Vector3.ZERO:
+			velocity.y = 35
+		dashAllowed = false
+		abilityTimer.start()
+
+func _on_ability_timer_timeout() -> void:
+	dashAllowed = true

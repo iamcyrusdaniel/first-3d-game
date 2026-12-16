@@ -7,6 +7,8 @@ extends Control
 
 @onready var health_bar = $HealthBar
 
+@onready var dashLabel = $GameTimer2/Label
+@onready var dashTimer = %Player.get_node("AbilityTimer")
 @onready var round_timer = floor_panel_manager.get_node("RoundTimer")
 
 
@@ -42,6 +44,10 @@ func _ready() -> void:
 		announcement_panel.visible = false)
 
 func _process(_delta: float) -> void:
+	if dashTimer.time_left == 0.0:
+		dashLabel.text = "Dash Ready!"
+	else:
+		dashLabel.text = str(floor(dashTimer.time_left * 10) / 10)
 	game_timer.text = str(int(round_timer.time_left))
 
 func _on_try_again_pressed() -> void:
