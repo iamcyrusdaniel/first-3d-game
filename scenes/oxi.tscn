@@ -299,6 +299,7 @@ radius = 2.5
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f6mr"]
 transparency = 1
 cull_mode = 2
+shading_mode = 0
 albedo_color = Color(1, 0.3019608, 0.40392157, 0.18039216)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_lani5"]
