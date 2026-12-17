@@ -15,6 +15,15 @@ var ragdollTimes = [2, 2, 2.5, 3]
 var speed = [200, 400, 600, 600]
 var lerpWeight = [4, 8, 12, 12]
 
+@export var index:int
+@export var type:ThreatStats
+
+func _ready() -> void:
+	GameManager.on_upgrade_announced.connect(func():
+		if index in GameManager.upgrade_chosen and level != 3:
+			GameManager.upgrade_message.emit(type)
+			level += 1)
+
 func _physics_process(delta: float) -> void:
 	velocity = lerp(velocity, Vector3.ZERO, lerpWeight[level] * delta)
 	cog.rotation.y += velocity.length() * delta

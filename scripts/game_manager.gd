@@ -5,11 +5,16 @@ signal on_panels_dropped
 signal on_round_started
 signal on_round_ended
 
-signal on_threat_announced(threat_name:String)
+signal on_threat_announced(threat:ThreatStats)
+signal on_upgrade_announced()
+signal upgrade_message(threat:ThreatStats)
+
 
 static var threat_resources:Array[String] = []
 static var threat_scenes:Dictionary
 static var threats_spawned = []
+static var threat_count:int = 0
+static var upgrade_chosen:Array[int] = []
 
 static var round_number:int = 1
 static var round_in_progress:bool = true

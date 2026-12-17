@@ -6,16 +6,16 @@ extends Control
 
 func _ready() -> void:
 	visible = false
-	GameManager.on_threat_announced.connect(func(threat_name, threat_description):
+	GameManager.on_threat_announced.connect(func(threat_type):
 		offset_transform_position = Vector2(0,600)
 		var tween = create_tween().set_trans(Tween.TRANS_CUBIC)
 		tween.tween_property(self,"offset_transform_position", Vector2(0,0), 0.3)
 		tween.play()
 		visible = true
-		label.text = threat_name
-		descript.text = threat_description
+		label.text = threat_type.name
+		descript.text = threat_type.description
 		for threat in threats:
-			if threat_name == threat.name:
+			if threat_type.name == threat.name:
 				threat.visible = true
 				continue
 			threat.visible = false

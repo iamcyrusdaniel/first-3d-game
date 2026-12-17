@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="ThreatStats" format=3 uid="uid://cmjq4eam4mrh1"]
 
+[ext_resource type="Texture2D" uid="uid://w5lnav73820" path="res://assets/ui/Enemies/oxi.png" id="1_gptki"]
 [ext_resource type="Script" uid="uid://1hlvhbp42mfg" path="res://resources/managers/threat_stats.gd" id="2_ueq7j"]
 
 [resource]
 script = ExtResource("2_ueq7j")
 name = "Oxi"
+icon = ExtResource("1_gptki")
 description = "Never run in a straight line."
+upgrade_description = "Faster Charge!"
 spawning_position = Vector3(0, 8, 0)
 scene = "uid://podl5i7o8win"
 metadata/_custom_type_script = "uid://1hlvhbp42mfg"
