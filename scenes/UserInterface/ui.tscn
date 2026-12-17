@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bk0hpd11jbdga" path="res://scripts/UserInterface/threat_announcement.gd" id="3_lqsis"]
 [ext_resource type="Texture2D" uid="uid://cn3lmwfimel2n" path="res://assets/ui/Enemies/ghost.png" id="4_7b8h7"]
 [ext_resource type="Texture2D" uid="uid://w5lnav73820" path="res://assets/ui/Enemies/oxi.png" id="5_4vxit"]
+[ext_resource type="Script" uid="uid://utvqiqxb5mu8" path="res://scripts/UserInterface/upgrade_announcement.gd" id="6_7b8h7"]
 [ext_resource type="Texture2D" uid="uid://cs0qoh08n6el1" path="res://assets/ui/Enemies/spinning_lasers.png" id="6_88nlx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
@@ -16,18 +17,18 @@ expand_margin_right = 8.0
 font_size = 37
 
 [sub_resource type="LabelSettings" id="LabelSettings_wew43"]
-font_size = 48
-outline_size = 28
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_dwuml"]
 font_size = 32
 outline_size = 28
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_dwuml"]
+font_size = 20
+outline_size = 22
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_lqsis"]
 font_size = 78
-font_color = Color(1, 0, 0, 1)
+font_color = Color(1, 1, 0, 1)
 outline_size = 34
 outline_color = Color(0, 0, 0, 1)
 
@@ -84,7 +85,8 @@ label_settings = SubResource("LabelSettings_pj23d")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Container" type="Control" parent="." unique_id=154626626]
+[node name="ThreatAnnouncement" type="Control" parent="." unique_id=154626626]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,7 +100,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 script = ExtResource("3_lqsis")
 
-[node name="Threats" type="Control" parent="Container" unique_id=167433425]
+[node name="Threats" type="Control" parent="ThreatAnnouncement" unique_id=167433425]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,7 +108,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Ghost" type="TextureRect" parent="Container/Threats" unique_id=758684155]
+[node name="Ghost" type="TextureRect" parent="ThreatAnnouncement/Threats" unique_id=758684155]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -117,7 +119,7 @@ grow_vertical = 2
 texture = ExtResource("4_7b8h7")
 stretch_mode = 6
 
-[node name="Oxi" type="TextureRect" parent="Container/Threats" unique_id=897456643]
+[node name="Oxi" type="TextureRect" parent="ThreatAnnouncement/Threats" unique_id=897456643]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -128,7 +130,7 @@ grow_vertical = 2
 texture = ExtResource("5_4vxit")
 stretch_mode = 6
 
-[node name="Spinning Lasers" type="TextureRect" parent="Container/Threats" unique_id=1258875866]
+[node name="Spinning Lasers" type="TextureRect" parent="ThreatAnnouncement/Threats" unique_id=1258875866]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -139,7 +141,7 @@ grow_vertical = 2
 texture = ExtResource("6_88nlx")
 stretch_mode = 6
 
-[node name="name" type="Label" parent="Container" unique_id=1211444404]
+[node name="name" type="Label" parent="ThreatAnnouncement" unique_id=1211444404]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -153,7 +155,7 @@ label_settings = SubResource("LabelSettings_wew43")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Description" type="Label" parent="Container" unique_id=2101623752]
+[node name="Description" type="Label" parent="ThreatAnnouncement" unique_id=2101623752]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -170,7 +172,7 @@ label_settings = SubResource("LabelSettings_dwuml")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Title" type="Label" parent="Container" unique_id=92190815]
+[node name="Title" type="Label" parent="ThreatAnnouncement" unique_id=92190815]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -184,6 +186,102 @@ text = "! THREAT INCOMING !"
 label_settings = SubResource("LabelSettings_lqsis")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="UpgradeAnnouncement" type="Control" parent="." unique_id=1062622447]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 104.0
+offset_right = -1.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+script = ExtResource("6_7b8h7")
+
+[node name="Title" type="Label" parent="UpgradeAnnouncement" unique_id=297154467]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -451.0
+offset_bottom = -331.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "! UPGRADES !"
+label_settings = SubResource("LabelSettings_lqsis")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Template" type="Control" parent="UpgradeAnnouncement" unique_id=1092658829]
+visible = false
+anchors_preset = 0
+offset_left = 42.0
+offset_top = 116.0
+offset_right = 394.0
+offset_bottom = 392.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Texture" type="TextureRect" parent="UpgradeAnnouncement/Template" unique_id=770674937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7b8h7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="name" type="Label" parent="UpgradeAnnouncement/Template" unique_id=440037570]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -120.0
+offset_right = 165.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Spinning Lasers"
+label_settings = SubResource("LabelSettings_wew43")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="UpgradeAnnouncement/Template" unique_id=714195293]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -59.0
+offset_right = 128.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Faster Movement & Shorter Respawn!"
+label_settings = SubResource("LabelSettings_dwuml")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeContainer" type="HBoxContainer" parent="UpgradeAnnouncement" unique_id=670571185]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = 116.0
+offset_right = -42.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HealthBar" type="HBoxContainer" parent="." unique_id=1622562360]
 layout_mode = 1

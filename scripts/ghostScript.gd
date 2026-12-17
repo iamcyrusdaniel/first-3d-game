@@ -12,9 +12,16 @@ var speed = [0.3, 0.4, 0.5, 0.7]
 var respawnTimes = [5, 4, 3, 2]
 @export var target:Node3D
 
+@export var index:int
+@export var type:ThreatStats
+
 var move_speed = 0
 
 func _ready() -> void:
+	GameManager.on_upgrade_announced.connect(func():
+		if index in GameManager.upgrade_chosen and level != 3:
+			GameManager.upgrade_message.emit(type)
+			level += 1)
 	respawn()
 
 func _physics_process(delta: float) -> void:

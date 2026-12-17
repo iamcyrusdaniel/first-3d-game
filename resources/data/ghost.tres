@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="ThreatStats" format=3 uid="uid://cv2014bvkiqno"]
 
 [ext_resource type="Script" uid="uid://1hlvhbp42mfg" path="res://resources/managers/threat_stats.gd" id="1_65mxp"]
+[ext_resource type="Texture2D" uid="uid://cn3lmwfimel2n" path="res://assets/ui/Enemies/ghost.png" id="1_eqhpu"]
 
 [resource]
 script = ExtResource("1_65mxp")
 name = "Ghost"
+icon = ExtResource("1_eqhpu")
 description = "Don't stop moving!"
+upgrade_description = "Faster Movement & Shorter Respawn!"
 spawning_position = Vector3(0, 8, 0)
 scene = "uid://dey5qt84lq6ru"
 metadata/_custom_type_script = "uid://1hlvhbp42mfg"
