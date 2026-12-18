@@ -9,6 +9,7 @@ signal on_threat_announced(threat:ThreatStats)
 signal on_upgrade_announced()
 signal upgrade_message(threat:ThreatStats)
 
+static var saved_keybinds:Dictionary = {"left":"A", "right":"D", "up":"W", "down":"S", "jump":"Space", "dash":"Shift"}
 
 static var threat_resources:Array[String] = []
 static var threat_scenes:Dictionary
