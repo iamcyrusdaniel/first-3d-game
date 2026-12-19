@@ -21,14 +21,21 @@ static var round_number:int = 1
 static var round_in_progress:bool = true
 static var round_time:int = 30
 
-func _init() -> void:
-	# Oh yeah
+#func _init() -> void:
+	## Oh yeah
+	#var files = DirAccess.get_files_at("res://resources/data")
+	#for file in files:
+		#var resource = "res://resources/data/"+file
+		#threat_resources.append(resource)
+		#threat_scenes[resource] = load(load(resource).scene)
+func _ready() -> void:
 	var files = DirAccess.get_files_at("res://resources/data")
 	for file in files:
+		print(file)
 		var resource = "res://resources/data/"+file
+		resource = resource.replace(".remap", "")
 		threat_resources.append(resource)
 		threat_scenes[resource] = load(load(resource).scene)
-func _ready() -> void:
 	on_round_started.connect(func():
 		round_in_progress = true)
 	on_round_ended.connect(func():
