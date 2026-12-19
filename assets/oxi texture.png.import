@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6l7xxtdyxpqp"
 path.s3tc="res://.godot/imported/oxi texture.png-c93c37b80344f33f0230fc4c0b85af1f.s3tc.ctex"
+path.etc2="res://.godot/imported/oxi texture.png-c93c37b80344f33f0230fc4c0b85af1f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/oxi texture.png"
-dest_files=["res://.godot/imported/oxi texture.png-c93c37b80344f33f0230fc4c0b85af1f.s3tc.ctex"]
+dest_files=["res://.godot/imported/oxi texture.png-c93c37b80344f33f0230fc4c0b85af1f.s3tc.ctex", "res://.godot/imported/oxi texture.png-c93c37b80344f33f0230fc4c0b85af1f.etc2.ctex"]
 
 [params]
 
