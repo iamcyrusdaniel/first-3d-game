@@ -5,7 +5,7 @@ extends Node3D
 
 @onready var ray1 = $Axis/RayCast3D
 @onready var ray2 = $Axis/RayCast3D2
-var level = 1
+@export var level = 1
 var verticalThrowPowers = [10, 15, 20, 25]
 var throwPowers = [10, 12, 15, 30]
 var ragdollTimes = [1, 1.25, 1.5, 1.75]

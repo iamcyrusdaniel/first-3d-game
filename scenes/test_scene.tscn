@@ -992,6 +992,9 @@ spot_range = 696.725
 spot_attenuation = 0.0
 spot_angle = 180.0
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1551312493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -415.64972)
+
 [connection signal="timeout" from="FloorPanelManager/Timer" to="FloorPanelManager" method="_on_timer_timeout"]
 [connection signal="timeout" from="FloorPanelManager/RoundTimer" to="FloorPanelManager" method="_on_round_timer_timeout"]
 [connection signal="timeout" from="TimerSpawner/SpawnTimer" to="TimerSpawner" method="_on_spawn_timer_timeout"]

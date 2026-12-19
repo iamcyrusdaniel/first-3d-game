@@ -1,0 +1,1445 @@
+[gd_scene format=3 uid="uid://5q437uajs8qo"]
+
+[ext_resource type="Script" uid="uid://crkqoe3aitmnx" path="res://scripts/title_screen.gd" id="1_0f54x"]
+[ext_resource type="Texture2D" uid="uid://csx76xv7nboel" path="res://assets/ui/logo.png" id="2_wlr0k"]
+[ext_resource type="FontFile" uid="uid://dqhjlhcvf4ys2" path="res://assets/ui/Furore.otf" id="3_koq4l"]
+[ext_resource type="PackedScene" uid="uid://0gum5oyg7ol7" path="res://scenes/floorPanel.tscn" id="4_11l4h"]
+[ext_resource type="Script" uid="uid://cmqsxcyk7osuk" path="res://scripts/UserInterface/game_speed_slider.gd" id="4_sgqrd"]
+[ext_resource type="Script" uid="uid://cxe0vta70hnnm" path="res://scripts/UserInterface/action_button.gd" id="5_3jjcw"]
+[ext_resource type="PackedScene" uid="uid://cqi737ipryqbo" path="res://scenes/spinning_lasers.tscn" id="5_ry0jf"]
+[ext_resource type="Script" uid="uid://dy5tr6kxk2h57" path="res://scripts/UserInterface/ui_map.gd" id="6_sgqrd"]
+[ext_resource type="Script" uid="uid://ci1ajfgkb742u" path="res://scripts/UserInterface/cancel.gd" id="6_svl4u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7o00"]
+bg_color = Color(0, 0, 0, 0.49411765)
+border_width_left = 10
+border_width_right = 10
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlr0k"]
+bg_color = Color(0.96474224, 0.96474224, 0.9647421, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 14
+border_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11l4h"]
+bg_color = Color(0.96474224, 0.96474224, 0.9647421, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 14
+border_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oix8v"]
+bg_color = Color(0.96474224, 0.96474224, 0.9647421, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 14
+border_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ry0jf"]
+bg_color = Color(0.96474224, 0.96474224, 0.9647421, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 14
+border_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+expand_margin_left = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 14.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_d5xbf"]
+font = ExtResource("3_koq4l")
+font_size = 53
+
+[sub_resource type="LabelSettings" id="LabelSettings_g18w8"]
+font = ExtResource("3_koq4l")
+font_size = 25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfrxy"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oix8v"]
+material = SubResource("StandardMaterial3D_pfrxy")
+size = Vector2(200, 200)
+
+[node name="TitleScreen" type="Control" unique_id=1164331792]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0f54x")
+
+[node name="Panel" type="Panel" parent="." unique_id=871583166]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 537.0
+offset_right = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7o00")
+
+[node name="Main" type="Control" parent="." unique_id=1276115638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 247.0
+offset_right = 247.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameTitle" type="TextureRect" parent="Main" unique_id=1418284945]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.29012343
+anchor_top = 0.072530866
+anchor_right = 0.7098766
+anchor_bottom = 0.49228394
+texture = ExtResource("2_wlr0k")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="VBoxContainer" parent="Main" unique_id=1031916037]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -187.0
+offset_top = 35.0
+offset_right = 187.0
+offset_bottom = 287.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="Play" type="Button" parent="Main/Control" unique_id=580710323]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_focus_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_disabled_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_11l4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oix8v")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ry0jf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wlr0k")
+text = "Play"
+
+[node name="Settings" type="Button" parent="Main/Control" unique_id=1525462195]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_focus_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_disabled_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_11l4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oix8v")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ry0jf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wlr0k")
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Main/Control" unique_id=544526788]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_focus_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_disabled_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_11l4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oix8v")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ry0jf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wlr0k")
+text = "Quit"
+
+[node name="Settings" type="Control" parent="." unique_id=367058790]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 546.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings" unique_id=1585273722]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 23.0
+offset_right = 534.0
+offset_bottom = 633.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Settings/VBoxContainer" unique_id=503213292]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+text = "Settings"
+label_settings = SubResource("LabelSettings_d5xbf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameSpeed" type="Label" parent="Settings/VBoxContainer" unique_id=769672853]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 54
+text = "game speed: 1.0"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="SpeedSlider" type="HSlider" parent="Settings/VBoxContainer" unique_id=1903653715 node_paths=PackedStringArray("text")]
+layout_mode = 2
+size_flags_vertical = 1
+min_value = 0.2
+max_value = 5.0
+step = 0.2
+value = 1.4
+tick_count = 5
+script = ExtResource("4_sgqrd")
+text = NodePath("../GameSpeed")
+
+[node name="Title2" type="Label" parent="Settings/VBoxContainer" unique_id=2012008501]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.38
+text = "Controls"
+label_settings = SubResource("LabelSettings_d5xbf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings/VBoxContainer" unique_id=526989174]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.46
+
+[node name="Control" type="Control" parent="Settings/VBoxContainer/VBoxContainer" unique_id=801754914]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_3jjcw")
+action_name = "left"
+
+[node name="Input" type="Button" parent="Settings/VBoxContainer/VBoxContainer/Control" unique_id=1374205241]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 37
+text = "W"
+
+[node name="CameraShake2" type="Label" parent="Settings/VBoxContainer/VBoxContainer/Control" unique_id=1035764279]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 344.0
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Move Left"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="Control5" type="Control" parent="Settings/VBoxContainer/VBoxContainer" unique_id=1301626071]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_3jjcw")
+action_name = "right"
+
+[node name="Input" type="Button" parent="Settings/VBoxContainer/VBoxContainer/Control5" unique_id=546218092]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 37
+text = "W"
+
+[node name="CameraShake2" type="Label" parent="Settings/VBoxContainer/VBoxContainer/Control5" unique_id=1808632718]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 344.0
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Move Right"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="Control2" type="Control" parent="Settings/VBoxContainer/VBoxContainer" unique_id=312194356]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_3jjcw")
+action_name = "up"
+
+[node name="Input" type="Button" parent="Settings/VBoxContainer/VBoxContainer/Control2" unique_id=430479257]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 37
+text = "W"
+
+[node name="CameraShake2" type="Label" parent="Settings/VBoxContainer/VBoxContainer/Control2" unique_id=1730552859]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 344.0
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Move Forward"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="Control3" type="Control" parent="Settings/VBoxContainer/VBoxContainer" unique_id=534935985]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_3jjcw")
+action_name = "down"
+
+[node name="Input" type="Button" parent="Settings/VBoxContainer/VBoxContainer/Control3" unique_id=473109864]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 37
+text = "W"
+
+[node name="CameraShake2" type="Label" parent="Settings/VBoxContainer/VBoxContainer/Control3" unique_id=2056073399]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 344.0
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Move Backward"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="Control6" type="Control" parent="Settings/VBoxContainer/VBoxContainer" unique_id=2046174343]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_3jjcw")
+action_name = "jump"
+
+[node name="Input" type="Button" parent="Settings/VBoxContainer/VBoxContainer/Control6" unique_id=59366327]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 37
+text = "W"
+
+[node name="CameraShake2" type="Label" parent="Settings/VBoxContainer/VBoxContainer/Control6" unique_id=1524798472]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 344.0
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Jump"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="Control4" type="Control" parent="Settings/VBoxContainer/VBoxContainer" unique_id=567505187]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_3jjcw")
+action_name = "dash"
+
+[node name="Input" type="Button" parent="Settings/VBoxContainer/VBoxContainer/Control4" unique_id=2090337344]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 37
+text = "W"
+
+[node name="CameraShake2" type="Label" parent="Settings/VBoxContainer/VBoxContainer/Control4" unique_id=918506444]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 344.0
+grow_vertical = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 54
+text = "Dash"
+label_settings = SubResource("LabelSettings_g18w8")
+vertical_alignment = 1
+
+[node name="Cancel" type="Button" parent="Settings" unique_id=1838986240]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 28.0
+offset_right = 31.0
+offset_bottom = 82.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_focus_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_disabled_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_koq4l")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_11l4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oix8v")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ry0jf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wlr0k")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wlr0k")
+text = "X"
+script = ExtResource("6_svl4u")
+
+[node name="Background" type="SubViewportContainer" parent="." unique_id=195591331]
+z_index = -2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="SubViewport" parent="Background" unique_id=1208140523]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Map" type="Node3D" parent="Background/Background" unique_id=108586938]
+
+[node name="VoidBottom" type="MeshInstance3D" parent="Background/Background/Map" unique_id=966070724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+mesh = SubResource("PlaneMesh_oix8v")
+
+[node name="VoidTop" type="MeshInstance3D" parent="Background/Background/Map" unique_id=106538766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 190, 0)
+mesh = SubResource("PlaneMesh_oix8v")
+
+[node name="VoidForward" type="MeshInstance3D" parent="Background/Background/Map" unique_id=1283869889]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 95, 100)
+mesh = SubResource("PlaneMesh_oix8v")
+
+[node name="VoidBackward" type="MeshInstance3D" parent="Background/Background/Map" unique_id=2094782551]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 95, -100)
+mesh = SubResource("PlaneMesh_oix8v")
+
+[node name="VoidRight" type="MeshInstance3D" parent="Background/Background/Map" unique_id=594839891]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -100, 95, 0)
+mesh = SubResource("PlaneMesh_oix8v")
+
+[node name="VoidLeft" type="MeshInstance3D" parent="Background/Background/Map" unique_id=1269209209]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 100, 95, 0)
+mesh = SubResource("PlaneMesh_oix8v")
+
+[node name="DirectionalLight3D" type="SpotLight3D" parent="Background/Background/Map" unique_id=667239770]
+transform = Transform3D(0.8800247, 0.0936845, 0.46559623, -0.45195925, 0.46638575, 0.7604059, -0.1459092, -0.8796065, 0.45277253, 90, 150, 90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D2" type="SpotLight3D" parent="Background/Background/Map" unique_id=346494398]
+transform = Transform3D(0.20334989, 0.88385856, -0.4212398, -0.45195934, 0.4663858, 0.7604059, 0.8685515, 0.035754792, 0.49430764, -90, 150, 90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D3" type="SpotLight3D" parent="Background/Background/Map" unique_id=1223874737]
+transform = Transform3D(-0.88354003, 0.2677155, -0.38429868, -0.34941226, 0.16961111, 0.92148966, 0.3118784, 0.94845164, -0.056315117, -90, 150, -90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="DirectionalLight3D4" type="SpotLight3D" parent="Background/Background/Map" unique_id=1824595731]
+transform = Transform3D(-0.8915369, -0.452886, 0.0074985716, -0.054514218, 0.12372023, 0.9908186, -0.44965562, 0.88294256, -0.13498987, 90, 150, -90)
+light_indirect_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+spot_range = 696.725
+spot_attenuation = 0.0
+spot_angle = 180.0
+
+[node name="Camera3D" type="Camera3D" parent="Background/Background" unique_id=559330107]
+transform = Transform3D(0.8353276, -0.116645075, 0.53723526, 0, 0.97723114, 0.21217744, -0.5497525, -0.17723767, 0.8163082, 27.35044, 9.325501, 12.830648)
+
+[node name="FloorPanelManager" type="Node3D" parent="Background/Background" unique_id=1975811940]
+unique_name_in_owner = true
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("6_sgqrd")
+tileCount = 120
+
+[node name="Timer" type="Timer" parent="Background/Background/FloorPanelManager" unique_id=1509364607]
+wait_time = 7.0
+autostart = true
+
+[node name="FloorPanels" type="Node3D" parent="Background/Background/FloorPanelManager" unique_id=633805767]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Floor" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1645542248 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 8)
+
+[node name="Floor2" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1830847861 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 10)
+
+[node name="Floor7" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=125710522 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 8)
+
+[node name="Floor8" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=494283413 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 10)
+
+[node name="Floor9" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=134998175 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 4)
+
+[node name="Floor10" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=637804565 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 6)
+
+[node name="Floor11" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2044966504 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 4)
+
+[node name="Floor12" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1622791099 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 6)
+
+[node name="Floor13" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1436284800 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 4)
+
+[node name="Floor17" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1486744189 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 2)
+
+[node name="Floor18" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1879680996 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 2)
+
+[node name="Floor19" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1480002516 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 2)
+
+[node name="Floor20" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2107449860 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 2)
+
+[node name="Floor14" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=958015631 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 6)
+
+[node name="Floor15" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1600887299 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 4)
+
+[node name="Floor16" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1821635752 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 6)
+
+[node name="Floor3" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1366432387 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 10)
+
+[node name="Floor4" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1326168647 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 8)
+
+[node name="Floor5" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=313240447 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 8)
+
+[node name="Floor6" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2048367737 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 10)
+
+[node name="Floor21" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=866857827 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 6)
+
+[node name="Floor22" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1099158359 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 10)
+
+[node name="Floor23" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1513222469 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 4)
+
+[node name="Floor25" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=650654561 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 2)
+
+[node name="Floor24" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1889956774 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 8)
+
+[node name="Floor26" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1364665951 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 8)
+
+[node name="Floor27" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1814066379 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 10)
+
+[node name="Floor28" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1537471689 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 8)
+
+[node name="Floor29" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=986647830 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 10)
+
+[node name="Floor30" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=23423185 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 4)
+
+[node name="Floor31" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=823394191 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 6)
+
+[node name="Floor32" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=119299923 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 4)
+
+[node name="Floor33" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=408448127 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 6)
+
+[node name="Floor34" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1906295804 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 4)
+
+[node name="Floor35" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=368408382 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 2)
+
+[node name="Floor36" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1652131880 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 2)
+
+[node name="Floor37" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2127405072 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 2)
+
+[node name="Floor38" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1561882994 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 2)
+
+[node name="Floor39" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1280051666 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 6)
+
+[node name="Floor40" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1575504684 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 4)
+
+[node name="Floor41" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=15811078 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 6)
+
+[node name="Floor42" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=27687860 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 10)
+
+[node name="Floor43" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1482005629 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 8)
+
+[node name="Floor44" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=725446442 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 8)
+
+[node name="Floor45" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=268436787 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 10)
+
+[node name="Floor46" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=618982498 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 6)
+
+[node name="Floor47" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1557509796 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 10)
+
+[node name="Floor48" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1530385355 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 4)
+
+[node name="Floor49" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1140235969 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 2)
+
+[node name="Floor50" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=422757006 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 8)
+
+[node name="Floor51" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=407837322 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -2)
+
+[node name="Floor52" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=221002031 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 0)
+
+[node name="Floor53" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=288225262 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -2)
+
+[node name="Floor54" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1910227315 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 0)
+
+[node name="Floor55" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1575040742 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -6)
+
+[node name="Floor56" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1284142776 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -4)
+
+[node name="Floor57" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1663577733 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -6)
+
+[node name="Floor58" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1685316659 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -4)
+
+[node name="Floor59" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2139197925 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -6)
+
+[node name="Floor60" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=286526014 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -8)
+
+[node name="Floor61" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=221577758 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -8)
+
+[node name="Floor62" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=115865280 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -8)
+
+[node name="Floor63" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=502296760 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -8)
+
+[node name="Floor64" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=992761870 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -4)
+
+[node name="Floor65" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=598215857 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -6)
+
+[node name="Floor66" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=922005377 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -4)
+
+[node name="Floor67" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=542621028 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 0)
+
+[node name="Floor68" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=955937566 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -2)
+
+[node name="Floor69" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2072508831 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -2)
+
+[node name="Floor70" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1148356479 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 0)
+
+[node name="Floor71" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2091901577 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -4)
+
+[node name="Floor72" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1925546978 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 0)
+
+[node name="Floor73" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=221860008 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -6)
+
+[node name="Floor74" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=66862778 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -8)
+
+[node name="Floor75" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2004708541 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -2)
+
+[node name="Floor76" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=830830875 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -2)
+
+[node name="Floor77" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1843490364 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 0)
+
+[node name="Floor78" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=635877954 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -2)
+
+[node name="Floor79" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=261443171 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 0)
+
+[node name="Floor80" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1023421698 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -6)
+
+[node name="Floor81" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2036888599 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -4)
+
+[node name="Floor82" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1975274129 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -6)
+
+[node name="Floor83" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1792879742 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -4)
+
+[node name="Floor84" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1931433553 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -6)
+
+[node name="Floor85" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1910821358 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -8)
+
+[node name="Floor86" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=424100947 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -8)
+
+[node name="Floor87" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=226585030 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -8)
+
+[node name="Floor88" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=452254265 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -8)
+
+[node name="Floor89" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=256088280 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -4)
+
+[node name="Floor90" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1991242120 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -6)
+
+[node name="Floor91" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1963373653 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -4)
+
+[node name="Floor92" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=668741998 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 0)
+
+[node name="Floor93" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1368876008 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -2)
+
+[node name="Floor94" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1802319781 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -2)
+
+[node name="Floor95" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=59059542 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 0)
+
+[node name="Floor96" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=265674453 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -4)
+
+[node name="Floor97" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1090262151 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 0)
+
+[node name="Floor98" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2083920830 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -6)
+
+[node name="Floor99" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=260151947 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -8)
+
+[node name="Floor100" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=766960098 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -2)
+
+[node name="Floor101" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1025655852 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 6)
+
+[node name="Floor102" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=532359282 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 10)
+
+[node name="Floor111" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1632696923 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 12)
+
+[node name="Floor112" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=854091276 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 12)
+
+[node name="Floor113" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=57619277 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 12)
+
+[node name="Floor114" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=997577943 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 12)
+
+[node name="Floor115" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=213359605 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 12)
+
+[node name="Floor116" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2026696282 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 12)
+
+[node name="Floor117" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=879606591 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 12)
+
+[node name="Floor122" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1111874264 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 8)
+
+[node name="Floor123" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1127122866 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 10)
+
+[node name="Floor124" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1658624411 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 4)
+
+[node name="Floor125" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1277403808 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 6)
+
+[node name="Floor126" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=675238694 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 2)
+
+[node name="Floor127" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1451238775 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -2)
+
+[node name="Floor128" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=697497298 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 0)
+
+[node name="Floor129" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=474694303 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -6)
+
+[node name="Floor130" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1562136467 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -4)
+
+[node name="Floor131" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=256203956 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -8)
+
+[node name="Floor132" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1322914463 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 12)
+
+[node name="Floor118" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1196066219 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 12)
+
+[node name="Floor119" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1335718334 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 12)
+
+[node name="Floor120" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1998533107 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 12)
+
+[node name="Floor121" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1065658370 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 12)
+
+[node name="Floor103" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=156366687 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 4)
+
+[node name="Floor104" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1409928492 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 2)
+
+[node name="Floor105" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1029212342 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 8)
+
+[node name="Floor106" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1642388616 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -4)
+
+[node name="Floor107" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1918448448 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 0)
+
+[node name="Floor108" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=574144773 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -6)
+
+[node name="Floor109" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1881520897 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -8)
+
+[node name="Floor133" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=816854195 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -10)
+
+[node name="Floor134" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=739340127 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -10)
+
+[node name="Floor135" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1227179394 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -10)
+
+[node name="Floor136" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1695510162 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -10)
+
+[node name="Floor137" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=933770030 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -10)
+
+[node name="Floor138" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=352870009 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -10)
+
+[node name="Floor139" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1030398753 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -10)
+
+[node name="Floor140" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=576766747 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -10)
+
+[node name="Floor141" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=425866946 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -10)
+
+[node name="Floor142" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1061375352 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -10)
+
+[node name="Floor143" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2072457642 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -10)
+
+[node name="Floor144" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=302239070 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -10)
+
+[node name="Floor145" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=280386740 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -12)
+
+[node name="Floor146" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=3305138 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -12)
+
+[node name="Floor147" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1777596018 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -12)
+
+[node name="Floor148" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=309869887 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -12)
+
+[node name="Floor149" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1146827887 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -12)
+
+[node name="Floor150" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1302752426 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -12)
+
+[node name="Floor151" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=230100181 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -12)
+
+[node name="Floor152" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=336022698 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -12)
+
+[node name="Floor153" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1090601148 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -12)
+
+[node name="Floor154" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=440270772 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -12)
+
+[node name="Floor155" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1386523053 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -12)
+
+[node name="Floor156" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1548705125 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -12)
+
+[node name="Floor157" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2049494694 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -14)
+
+[node name="Floor158" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=404289114 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -14)
+
+[node name="Floor159" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=944668114 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -14)
+
+[node name="Floor160" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=296503393 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -14)
+
+[node name="Floor161" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1734196255 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -14)
+
+[node name="Floor162" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1175093655 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -14)
+
+[node name="Floor163" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1654681174 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -14)
+
+[node name="Floor164" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1011312367 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -14)
+
+[node name="Floor165" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=25603224 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -14)
+
+[node name="Floor166" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1973412140 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -14)
+
+[node name="Floor167" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1054196747 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -14)
+
+[node name="Floor169" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1684102861 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 8)
+
+[node name="Floor170" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2133675842 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 10)
+
+[node name="Floor171" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=72637941 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 4)
+
+[node name="Floor172" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1093770426 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 6)
+
+[node name="Floor173" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1571493062 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 2)
+
+[node name="Floor174" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=461867501 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -2)
+
+[node name="Floor175" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=161152755 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 0)
+
+[node name="Floor176" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=196726846 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -6)
+
+[node name="Floor177" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=781997748 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -4)
+
+[node name="Floor178" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1678742711 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -8)
+
+[node name="Floor179" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1887332118 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 12)
+
+[node name="Floor180" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1842959177 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 8)
+
+[node name="Floor181" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=645888070 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 10)
+
+[node name="Floor182" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1796914927 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 4)
+
+[node name="Floor183" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=570078045 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 6)
+
+[node name="Floor184" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2059783382 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 2)
+
+[node name="Floor185" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=626943894 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -2)
+
+[node name="Floor186" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1075567217 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 0)
+
+[node name="Floor187" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=863223276 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -6)
+
+[node name="Floor188" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=978515824 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -4)
+
+[node name="Floor189" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1679285628 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -8)
+
+[node name="Floor190" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=840455014 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 12)
+
+[node name="Floor197" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=480818272 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 14)
+
+[node name="Floor198" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=288953968 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 14)
+
+[node name="Floor199" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1206738913 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 14)
+
+[node name="Floor200" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=247131281 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 14)
+
+[node name="Floor201" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=838671761 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 14)
+
+[node name="Floor202" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1869594534 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 14)
+
+[node name="Floor203" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=753273117 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 14)
+
+[node name="Floor204" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1258575519 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 14)
+
+[node name="Floor205" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=209021474 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 14)
+
+[node name="Floor206" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1378856241 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 14)
+
+[node name="Floor207" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=689710757 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 14)
+
+[node name="Floor208" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=517800568 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, 16)
+
+[node name="Floor209" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=571397227 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, 16)
+
+[node name="Floor210" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2124478692 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, 16)
+
+[node name="Floor211" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1490248600 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, 16)
+
+[node name="Floor212" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=73494542 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, 16)
+
+[node name="Floor213" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=452965359 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, 16)
+
+[node name="Floor214" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1529032060 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, 16)
+
+[node name="Floor215" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1242427128 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 14)
+
+[node name="Floor216" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=46952354 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, 16)
+
+[node name="Floor217" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2134856292 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, 16)
+
+[node name="Floor218" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=627200972 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, 16)
+
+[node name="Floor219" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1136060805 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, 16)
+
+[node name="Floor220" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=518580385 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, 16)
+
+[node name="Floor221" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=464716958 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 14)
+
+[node name="Floor222" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=981818587 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, 16)
+
+[node name="Floor223" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=83327277 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 14)
+
+[node name="Floor224" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1010528397 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, 16)
+
+[node name="Floor191" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1766522 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -10)
+
+[node name="Floor192" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1610895162 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -10)
+
+[node name="Floor193" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=426501478 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -12)
+
+[node name="Floor194" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=651057010 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -12)
+
+[node name="Floor195" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1008732720 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -14)
+
+[node name="Floor196" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=457306535 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -14)
+
+[node name="Floor168" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1192064816 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -14)
+
+[node name="Floor110" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1841397175 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -2)
+
+[node name="Floor225" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1907163137 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 6)
+
+[node name="Floor226" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=636587635 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 10)
+
+[node name="Floor227" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1709684949 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 4)
+
+[node name="Floor228" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1236842987 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 2)
+
+[node name="Floor229" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2105139870 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 8)
+
+[node name="Floor230" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2138313378 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -4)
+
+[node name="Floor231" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=802342675 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 0)
+
+[node name="Floor232" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1314551874 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -6)
+
+[node name="Floor233" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=521059084 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -8)
+
+[node name="Floor234" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1696510454 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -2)
+
+[node name="Floor235" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=661436707 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 6)
+
+[node name="Floor236" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1219610541 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 10)
+
+[node name="Floor237" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1330556704 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 12)
+
+[node name="Floor238" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=780344552 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 12)
+
+[node name="Floor239" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=808656370 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 4)
+
+[node name="Floor240" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=952268866 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 2)
+
+[node name="Floor241" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2108473743 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 8)
+
+[node name="Floor242" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=242429709 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -4)
+
+[node name="Floor243" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=772477424 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 0)
+
+[node name="Floor244" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2101975454 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -6)
+
+[node name="Floor245" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1642186091 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -8)
+
+[node name="Floor246" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1469383468 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -10)
+
+[node name="Floor247" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1458438139 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -10)
+
+[node name="Floor248" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=879286164 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -12)
+
+[node name="Floor249" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=52925421 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -12)
+
+[node name="Floor250" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=203774601 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -14)
+
+[node name="Floor251" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=300136815 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 14)
+
+[node name="Floor252" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1960775432 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 14)
+
+[node name="Floor253" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1278971272 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, 16)
+
+[node name="Floor254" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1502308932 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, 16)
+
+[node name="Floor255" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1922345120 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -14)
+
+[node name="Floor257" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1631361187 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 8, 0, -16.016)
+
+[node name="Floor258" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=721936102 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 4, 0, -16.016)
+
+[node name="Floor259" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2134299899 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 6, 0, -16.016)
+
+[node name="Floor260" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=88874498 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 2, 0, -16.016)
+
+[node name="Floor261" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1243450746 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 0, 0, -16.016)
+
+[node name="Floor262" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1436233266 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -2, 0, -16.016)
+
+[node name="Floor263" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=16240558 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -6, 0, -16.016)
+
+[node name="Floor264" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1089332236 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -4, 0, -16.016)
+
+[node name="Floor265" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=291843750 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -8, 0, -16.016)
+
+[node name="Floor266" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2023879460 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -10, 0, -16.016)
+
+[node name="Floor267" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=891387175 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 10, 0, -16.016)
+
+[node name="Floor268" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1151093586 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 12, 0, -16.016)
+
+[node name="Floor269" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1796757656 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 14, 0, -16.016)
+
+[node name="Floor273" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1406811853 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 8)
+
+[node name="Floor274" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1918899194 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 10)
+
+[node name="Floor275" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=874756664 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 4)
+
+[node name="Floor276" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1978674579 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 6)
+
+[node name="Floor277" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1640444481 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 2)
+
+[node name="Floor278" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1751530373 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -2)
+
+[node name="Floor279" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1724390081 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 0)
+
+[node name="Floor280" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1999599290 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -6)
+
+[node name="Floor281" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=2072776404 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -4)
+
+[node name="Floor282" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=604140820 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -8)
+
+[node name="Floor283" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=971003986 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 12)
+
+[node name="Floor284" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=695277164 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 14)
+
+[node name="Floor285" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=903433046 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, 16)
+
+[node name="Floor286" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1313186541 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -10)
+
+[node name="Floor287" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1939128365 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -12)
+
+[node name="Floor288" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1810249631 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -14)
+
+[node name="Floor289" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=460186970 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, 16, 0, -16.016)
+
+[node name="Floor270" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1052792601 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -12.006157, 0, -16.016)
+
+[node name="Floor271" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=512511882 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -14, 0, -16.016)
+
+[node name="Floor272" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=505103079 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -16.016)
+
+[node name="Floor256" parent="Background/Background/FloorPanelManager/FloorPanels" unique_id=1734188509 instance=ExtResource("4_11l4h")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 0.96, -16.006157, 0, -2)
+
+[node name="SpinningLasers" parent="Background/Background" unique_id=1789078625 instance=ExtResource("5_ry0jf")]
+level = 3
+
+[connection signal="pressed" from="Main/Control/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Main/Control/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Main/Control/Quit" to="." method="_on_quit_pressed"]
+[connection signal="value_changed" from="Settings/VBoxContainer/SpeedSlider" to="Settings/VBoxContainer/SpeedSlider" method="_on_value_changed"]
+[connection signal="timeout" from="Background/Background/FloorPanelManager/Timer" to="Background/Background/FloorPanelManager" method="_on_timer_timeout"]
